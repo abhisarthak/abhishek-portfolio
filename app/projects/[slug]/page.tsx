@@ -1,6 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+
 import { projects } from "../../../data/projects";
+import { caseStudies } from "../../../data/case-studies";
+import CaseStudy from "../../../components/projects/CaseStudy";
+
+type PageProps = {
+  params: Promise<{ slug: string }>;
+};
 
 export function generateStaticParams() {
   return projects.map((project) => ({
@@ -8,11 +16,9 @@ export function generateStaticParams() {
   }));
 }
 
-export default async function ProjectPage({
+export async function generateMetadata({
   params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+}: PageProps): Promise<Metadata> {
   const { slug } = await params;
 
   const project = projects.find(
@@ -20,54 +26,118 @@ export default async function ProjectPage({
   );
 
   if (!project) {
+    return {
+      title: "Project not found",
+    };
+  }
+
+  return {
+    title: project.title,
+    description: project.description,
+    openGraph: {
+      title: project.title,
+      description: project.description,
+      type: "article",
+    },
+  };
+}
+
+export default async function ProjectPage({
+  params,
+}: PageProps) {
+  const { slug } = await params;
+
+  const projectIndex = projects.findIndex(
+    (item) => item.id === slug
+  );
+
+  if (projectIndex === -1) {
     notFound();
   }
+
+  const project = projects[projectIndex];
+  const study = caseStudies[slug];
+
+  const previous = projects[projectIndex - 1];
+  const next = projects[projectIndex + 1];
 
   return (
     <main className="section">
       <div className="container">
-        <Link href="/#projects" className="project-link">
+        <Link
+          href="/#projects"
+          className="project-link"
+        >
           ← Back to projects
         </Link>
 
-        <div className="case-study-header">
+        <header className="case-study-header">
           <p className="eyebrow">
             {project.category} / {project.industry}
           </p>
 
           <h1>{project.title}</h1>
 
-          <p>{project.description}</p>
+          <p>
+            {study?.subtitle ?? project.description}
+          </p>
 
           <div className="tags">
             {project.technologies.map((technology) => (
-              <span key={technology}>{technology}</span>
+              <span key={technology}>
+                {technology}
+              </span>
             ))}
           </div>
-        </div>
+        </header>
 
-        <div className="body-copy">
-          <h2>Project overview</h2>
-          <p>{project.description}</p>
+        {study ? (
+          <CaseStudy study={study} />
+        ) : (
+          <div className="body-copy">
+            <h2>Project overview</h2>
+            <p>{project.description}</p>
 
-          <p>
-            Detailed methodology, system architecture,
-            experimental evaluation and technical
-            documentation will be added in the next
-            portfolio update.
-          </p>
+            <p>
+              Detailed technical documentation
+              is being prepared.
+            </p>
 
-          {project.github && (
-            <a
-              href={project.github}
-              className="button button-primary"
-              target="_blank"
-              rel="noreferrer"
-            >
-              View GitHub repository
-            </a>
-          )}
-        </div>
+            {project.github && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="button button-primary"
+              >
+                Source code
+              </a>
+            )}
+          </div>
+        )}
+
+        <nav
+          className="study-navigation"
+          aria-label="Project navigation"
+        >
+          <div>
+            {previous && (
+              <Link href={`/projects/${previous.id}`}>
+                <small>← Previous project</small>
+                <strong>{previous.title}</strong>
+              </Link>
+            )}
+          </div>
+
+          <div>
+            {next && (
+              <Link href={`/projects/${next.id}`}>
+                <small>Next project →</small>
+                <strong>{next.title}</strong>
+              </Link>
+            )}
+          </div>
+        </nav>
       </div>
     </main>
   );
