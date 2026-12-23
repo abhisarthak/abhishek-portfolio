@@ -54,33 +54,38 @@ const allProjects = [
   {
     id: "shipment-cost-prediction",
     number: "04",
-    title: "Global Shipment Cost Prediction",
-    category: "Predictive Analytics",
-    industry: "Logistics",
+    title: "Global Shipment Cost Prediction & Risk Intelligence",
+    category: "Data Science & Machine Learning",
+    industry: "International Logistics",
     description:
-      "A machine learning framework for predicting global shipment costs and supporting logistics decision-making.",
+      "An audited shipment-level intelligence framework integrating financial reconciliation, XGBoost regression, TreeSHAP explainability and retrospective risk prioritization.",
     technologies: [
       "Python",
       "XGBoost",
-      "Regression",
-      "Data Analytics",
+      "Scikit-learn",
+      "TreeSHAP",
+      "Streamlit",
+      "Pytest",
     ],
-    github: "",
+    github: "https://github.com/abhisarthak/shipment-cost-prediction-xgboost",
   },
   {
     id: "strait-of-hormuz",
     number: "05",
-    title: "Strait of Hormuz Analytics",
-    category: "M.Tech Research",
-    industry: "Maritime Analytics",
+    title: "Vessel Schedule Recovery under Disruptions in the Strait of Hormuz",
+    category: "M.Tech Research & Operations Research",
+    industry: "Maritime Logistics",
     description:
-      "A research-oriented analytical dashboard focused on maritime activity and the Strait of Hormuz.",
+      "An independently verified mathematical simulation framework for cascading vessel schedule delays, recovery-policy comparison and bounded sensitivity analysis.",
     technologies: [
       "Python",
-      "Data Visualization",
-      "Maritime Analytics",
+      "Mathematical Modeling",
+      "Simulation",
+      "Operations Research",
+      "Sensitivity Analysis",
+      "Streamlit",
     ],
-    github: "",
+    github: "https://github.com/abhisarthak/strait-of-hormuz-dashboard",
   },
 ];
 
@@ -94,6 +99,8 @@ const publishedProjectIds = new Set([
   "door-schedule-ai",
   "predictive-maintenance",
   "circular-supply-chain",
+  "shipment-cost-prediction",
+  "strait-of-hormuz",
 ]);
 
 export const projects = allProjects.filter(

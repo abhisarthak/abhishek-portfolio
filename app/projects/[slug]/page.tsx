@@ -9,6 +9,8 @@ import { projects } from "../../../data/projects";
 import { caseStudies } from "../../../data/case-studies";
 import CaseStudy from "../../../components/projects/CaseStudy";
 import PumpAnalytics from "../../../components/projects/PumpAnalytics";
+import ShipmentAnalytics from "../../../components/projects/ShipmentAnalytics";
+import HormuzAnalytics from "../../../components/projects/HormuzAnalytics";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -107,7 +109,11 @@ export default async function ProjectPage({
             analytics={
               slug === "predictive-maintenance"
                 ? <PumpAnalytics />
-                : undefined
+                : slug === "shipment-cost-prediction"
+                  ? <ShipmentAnalytics />
+                  : slug === "strait-of-hormuz"
+                    ? <HormuzAnalytics />
+                    : undefined
             }
           />
         ) : (

@@ -717,9 +717,9 @@ export default function SupplyChainCaseStudy() {
           </div>
 
           <div>
-            <Link href="/#projects">
-              <small>Project portfolio →</small>
-              <strong>Explore All Projects</strong>
+            <Link href="/projects/shipment-cost-prediction">
+              <small>Next project →</small>
+              <strong>Global Shipment Cost Prediction &amp; Risk Intelligence</strong>
             </Link>
           </div>
         </nav>

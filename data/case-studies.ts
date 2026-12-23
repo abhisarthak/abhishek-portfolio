@@ -1,4 +1,6 @@
 import { pumpCaseStudy } from "./pump-case-study";
+import { shipmentCaseStudy } from "./shipment-case-study";
+import { hormuzCaseStudy } from "./hormuz-case-study";
 
 export type CaseStudyMetric = {
   value: string;
@@ -33,6 +35,8 @@ export type CaseStudy = {
 
 export const caseStudies: Record<string, CaseStudy> = {
   "predictive-maintenance": pumpCaseStudy,
+  "shipment-cost-prediction": shipmentCaseStudy,
+  "strait-of-hormuz": hormuzCaseStudy,
 
   "door-schedule-ai": {
     subtitle:
