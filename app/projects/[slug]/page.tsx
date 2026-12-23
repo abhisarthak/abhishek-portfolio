@@ -1,3 +1,6 @@
+export const instant = false;
+
+import SupplyChainCaseStudy from "../../../components/projects/SupplyChainCaseStudy";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -20,6 +23,7 @@ export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
+
 
   const project = projects.find(
     (item) => item.id === slug
@@ -46,6 +50,11 @@ export default async function ProjectPage({
   params,
 }: PageProps) {
   const { slug } = await params;
+
+  if (slug === "circular-supply-chain") {
+    return <SupplyChainCaseStudy />;
+  }
+
 
   const projectIndex = projects.findIndex(
     (item) => item.id === slug

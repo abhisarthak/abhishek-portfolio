@@ -1017,3 +1017,188 @@ a:focus-visible {
     break-inside: avoid;
   }
 }
+
+/* Circular supply chain case study */
+
+.supply-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.supply-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.supply-metric {
+  border: 1px solid rgba(100, 116, 139, 0.25);
+  border-radius: 12px;
+  padding: 20px;
+  min-width: 0;
+}
+
+.supply-metric small {
+  display: block;
+  font-size: 13px;
+  line-height: 1.5;
+  opacity: 0.8;
+}
+
+.supply-metric strong {
+  display: block;
+  color: #0f766e;
+  font-size: clamp(19px, 2.4vw, 27px);
+  line-height: 1.4;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+
+.supply-table-wrapper {
+  overflow-x: auto;
+  margin: 24px 0;
+  border: 1px solid rgba(100, 116, 139, 0.25);
+  border-radius: 10px;
+}
+
+.supply-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.supply-table th,
+.supply-table td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid rgba(100, 116, 139, 0.2);
+}
+
+.supply-table th {
+  font-weight: 600;
+  background: rgba(100, 116, 139, 0.08);
+}
+
+.supply-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.supply-architecture {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.supply-equation {
+  padding: 24px;
+  border-left: 3px solid #0f766e;
+  background: rgba(15, 118, 110, 0.06);
+  font-family: Georgia, serif;
+  font-size: clamp(18px, 2.5vw, 25px);
+  overflow-x: auto;
+  margin: 24px 0;
+}
+
+.supply-scenario-panel {
+  border: 1px solid rgba(100, 116, 139, 0.25);
+  border-radius: 14px;
+  padding: 24px;
+  margin: 30px 0;
+}
+
+.supply-scenario-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 24px;
+}
+
+.scenario-button {
+  border: 1px solid rgba(100, 116, 139, 0.35);
+  background: transparent;
+  color: inherit;
+  border-radius: 7px;
+  padding: 10px 16px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.scenario-button.active {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: white;
+}
+
+.scenario-button:focus-visible {
+  outline: 2px solid #0f766e;
+  outline-offset: 3px;
+}
+
+.supply-progress {
+  height: 10px;
+  background: rgba(100, 116, 139, 0.18);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+.supply-progress > div {
+  height: 100%;
+  background: #0f766e;
+  border-radius: 10px;
+  transition: width 200ms ease;
+}
+
+.supply-note {
+  font-size: 13px !important;
+  line-height: 1.7;
+  opacity: 0.85;
+}
+
+@media (max-width: 768px) {
+  .supply-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .supply-architecture {
+    grid-template-columns: 1fr;
+  }
+
+  .supply-scenario-panel {
+    padding: 16px;
+  }
+
+  .supply-metric {
+    padding: 14px;
+  }
+}
+
+@media (max-width: 380px) {
+  .supply-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .supply-progress > div {
+    transition: none;
+  }
+}
+
+@media print {
+  .supply-metric,
+  .supply-table tr,
+  .supply-scenario-panel {
+    break-inside: avoid;
+  }
+
+  .supply-scenario-controls {
+    display: none;
+  }
+}
