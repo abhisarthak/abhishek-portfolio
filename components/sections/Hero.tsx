@@ -14,7 +14,7 @@ import {
 
 export default function Hero() {
   const portraitPath =
-    "/images/profile/abhishek-kumar.jpg";
+    "/images/profile/abhishek-kumar.png";
 
   const hasPortrait = existsSync(
     join(process.cwd(), "public", portraitPath)

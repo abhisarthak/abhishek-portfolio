@@ -1,4 +1,4 @@
-export const projects = [
+const allProjects = [
   {
     id: "door-schedule-ai",
     number: "01",
@@ -83,3 +83,19 @@ export const projects = [
     github: "",
   },
 ];
+
+
+/*
+ * Only verified projects are included in the public portfolio.
+ * Deferred projects remain available for future development.
+ */
+
+const publishedProjectIds = new Set([
+  "door-schedule-ai",
+  "predictive-maintenance",
+  "circular-supply-chain",
+]);
+
+export const projects = allProjects.filter(
+  (project) => publishedProjectIds.has(project.id)
+);

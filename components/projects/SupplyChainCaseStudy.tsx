@@ -712,14 +712,14 @@ export default function SupplyChainCaseStudy() {
           <div>
             <Link href="/projects/predictive-maintenance">
               <small>← Previous project</small>
-              <strong>Acoustic Pump Fault Detection</strong>
+              <strong>Industrial Pump Condition Monitoring &amp; Maintenance Optimization</strong>
             </Link>
           </div>
 
           <div>
-            <Link href="/projects/shipment-cost-prediction">
-              <small>Next project →</small>
-              <strong>Global Shipment Cost Prediction</strong>
+            <Link href="/#projects">
+              <small>Project portfolio →</small>
+              <strong>Explore All Projects</strong>
             </Link>
           </div>
         </nav>
