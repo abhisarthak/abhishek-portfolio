@@ -27,12 +27,12 @@ export default function Navbar() {
           ))}
         </div>
 
-        <Link
-          href="/#contact"
+        <a
+          href="#contact"
           className="button button-primary"
         >
           Get in touch
-        </Link>
+        </a>
       </nav>
     </header>
   );
