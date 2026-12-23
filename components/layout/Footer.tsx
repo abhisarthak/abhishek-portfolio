@@ -30,7 +30,7 @@ export default function Footer() {
   return (
     <footer id="contact" className="footer">
       <div className="container">
-        <p className="eyebrow">06 / Contact</p>
+        <p className="eyebrow">07 / Contact</p>
 
         <h2>Let&apos;s build something meaningful.</h2>
 

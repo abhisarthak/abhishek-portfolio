@@ -55,10 +55,10 @@ export default function Hero() {
               </a>
 
               <a
-                href="#experience"
+                href="#resumes"
                 className="button button-secondary"
               >
-                Experience
+                View resumes
               </a>
             </div>
 

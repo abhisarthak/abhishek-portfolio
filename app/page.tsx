@@ -4,6 +4,7 @@ import Expertise from "../components/sections/Expertise";
 import Experience from "../components/sections/Experience";
 import Projects from "../components/sections/Projects";
 import Education from "../components/sections/Education";
+import Resumes from "../components/sections/Resumes";
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
       <Experience />
       <Projects />
       <Education />
+      <Resumes />
     </main>
   );
 }
