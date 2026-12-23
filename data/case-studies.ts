@@ -1,3 +1,5 @@
+import { pumpCaseStudy } from "./pump-case-study";
+
 export type CaseStudyMetric = {
   value: string;
   label: string;
@@ -30,6 +32,8 @@ export type CaseStudy = {
 };
 
 export const caseStudies: Record<string, CaseStudy> = {
+  "predictive-maintenance": pumpCaseStudy,
+
   "door-schedule-ai": {
     subtitle:
       "Hybrid document intelligence for architectural drawings and construction estimation.",

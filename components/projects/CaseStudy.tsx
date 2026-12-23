@@ -1,10 +1,13 @@
+import type { ReactNode } from "react";
 import { ArrowUpRight, ArrowDown } from "lucide-react";
 import type { CaseStudy as CaseStudyData } from "../../data/case-studies";
 
 export default function CaseStudy({
   study,
+  analytics,
 }: {
   study: CaseStudyData;
+  analytics?: ReactNode;
 }) {
   return (
     <div className="case-study-content">
@@ -139,6 +142,8 @@ export default function CaseStudy({
             </p>
           </section>
         )}
+
+      {analytics}
 
       {study.sections.map((section, index) => (
         <section

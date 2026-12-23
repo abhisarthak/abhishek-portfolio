@@ -8,6 +8,7 @@ import { notFound } from "next/navigation";
 import { projects } from "../../../data/projects";
 import { caseStudies } from "../../../data/case-studies";
 import CaseStudy from "../../../components/projects/CaseStudy";
+import PumpAnalytics from "../../../components/projects/PumpAnalytics";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -101,7 +102,14 @@ export default async function ProjectPage({
         </header>
 
         {study ? (
-          <CaseStudy study={study} />
+          <CaseStudy
+            study={study}
+            analytics={
+              slug === "predictive-maintenance"
+                ? <PumpAnalytics />
+                : undefined
+            }
+          />
         ) : (
           <div className="body-copy">
             <h2>Project overview</h2>

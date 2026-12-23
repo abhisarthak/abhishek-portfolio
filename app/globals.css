@@ -1202,3 +1202,69 @@ a:focus-visible {
     display: none;
   }
 }
+
+/* Industrial pump analytical visualizations */
+
+.pump-analytics {
+  margin: 32px 0;
+}
+
+.pump-correct {
+  background: rgba(15, 118, 110, 0.12);
+  font-weight: 700;
+}
+
+.pump-incorrect {
+  background: rgba(217, 119, 6, 0.10);
+  font-weight: 600;
+}
+
+.pump-bar-row {
+  margin: 20px 0;
+}
+
+.pump-bar-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.pump-bar-track {
+  height: 12px;
+  border-radius: 6px;
+  background: rgba(100, 116, 139, 0.15);
+  overflow: hidden;
+}
+
+.pump-bar-track > div {
+  height: 100%;
+  border-radius: 6px;
+  background: #0f766e;
+}
+
+.pump-slider {
+  display: block;
+  width: 100%;
+  margin: 16px 0 28px;
+  accent-color: #0f766e;
+  cursor: pointer;
+}
+
+.pump-slider:focus-visible {
+  outline: 2px solid #0f766e;
+  outline-offset: 4px;
+}
+
+@media print {
+  .pump-bar-row {
+    break-inside: avoid;
+  }
+
+  .pump-slider {
+    display: none;
+  }
+}

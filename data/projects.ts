@@ -19,18 +19,21 @@ export const projects = [
   {
     id: "predictive-maintenance",
     number: "02",
-    title: "Acoustic Pump Fault Detection",
-    category: "Machine Learning",
+    title: "Industrial Pump Condition Monitoring & Maintenance Optimization",
+    category: "Machine Learning & Operations Research",
     industry: "Industrial Analytics",
     description:
-      "An acoustic condition-monitoring framework for detecting abnormal pump operating conditions using audio signal analysis and machine learning.",
+      "An explainable industrial decision-support framework integrating acoustic signal processing, Random Forest classification, SHAP explainability and resource-constrained maintenance optimization.",
     technologies: [
       "Python",
       "Signal Processing",
-      "Machine Learning",
-      "Feature Engineering",
+      "Random Forest",
+      "SHAP",
+      "MILP",
+      "SciPy",
+      "Streamlit",
     ],
-    github: "",
+    github: "https://github.com/abhisarthak/industrial-pump-failure-prediction",
   },
   {
     id: "circular-supply-chain",
