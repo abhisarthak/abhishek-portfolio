@@ -57,11 +57,11 @@ const allProjects = [
   {
     id: "shipment-cost-prediction",
     number: "04",
-    title: "Global Shipment Cost Prediction & Risk Intelligence",
+    title: "Logistics Cost Intelligence & Expenditure Review System",
     category: "Data Science & Machine Learning",
     industry: "International Logistics",
     description:
-      "An audited shipment-level intelligence framework integrating financial reconciliation, XGBoost regression, TreeSHAP explainability and retrospective risk prioritization.",
+      "An interactive logistics decision-support application for shipment cost estimation, expenditure reconciliation, explainable risk assessment and management impact simulation.",
     technologies: [
       "Python",
       "XGBoost",

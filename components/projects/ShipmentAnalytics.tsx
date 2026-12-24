@@ -50,6 +50,25 @@ export default function ShipmentAnalytics() {
   const [selected, setSelected] = useState(0);
   const scenario = scenarios[selected];
 
+  const [reviewMinutes, setReviewMinutes] = useState(30);
+  const [hourlyCost, setHourlyCost] = useState(25);
+
+  const totalShipments = 1199;
+  const priorityShipments = 157;
+  const avoidedReviews = totalShipments - priorityShipments;
+
+  const conventionalHours =
+    totalShipments * reviewMinutes / 60;
+
+  const prioritizedHours =
+    priorityShipments * reviewMinutes / 60;
+
+  const releasedHours =
+    avoidedReviews * reviewMinutes / 60;
+
+  const laborCapacityValue =
+    releasedHours * hourlyCost;
+
   return (
     <section className="study-section">
       <p className="eyebrow">Interactive analytical evidence</p>
@@ -126,6 +145,103 @@ export default function ShipmentAnalytics() {
             <strong>{value}</strong>
           </div>
         ))}
+      </div>
+
+      <h3>Interactive business impact simulator</h3>
+
+      <p>
+        Explore the potential operational value of
+        prioritizing detailed shipment expenditure reviews.
+        This simulator uses the audited random holdout
+        population.
+      </p>
+
+      <div className="audit-panel">
+
+        <div className="audit-bar-row">
+          <div className="audit-bar-label">
+            <span>Conventional detailed review</span>
+            <strong>1,199 shipments</strong>
+          </div>
+          <div className="audit-track">
+            <div
+              className="audit-fill"
+              style={{ width: "100%" }}
+            />
+          </div>
+        </div>
+
+        <div className="audit-bar-row">
+          <div className="audit-bar-label">
+            <span>Risk-prioritized detailed review</span>
+            <strong>157 shipments</strong>
+          </div>
+          <div className="audit-track">
+            <div
+              className="audit-fill"
+              style={{
+                width: `${100 * priorityShipments / totalShipments}%`,
+              }}
+            />
+          </div>
+        </div>
+
+        <div style={{ display: "grid", gap: "1rem", margin: "1.5rem 0" }}>
+          <label>
+            Detailed review time: {reviewMinutes} minutes
+            <input
+              type="range"
+              min={5}
+              max={120}
+              step={5}
+              value={reviewMinutes}
+              onChange={(event) =>
+                setReviewMinutes(Number(event.target.value))
+              }
+              style={{ display: "block", width: "100%" }}
+            />
+          </label>
+
+          <label>
+            Analyst hourly cost: {currency.format(hourlyCost)}
+            <input
+              type="range"
+              min={0}
+              max={100}
+              step={5}
+              value={hourlyCost}
+              onChange={(event) =>
+                setHourlyCost(Number(event.target.value))
+              }
+              style={{ display: "block", width: "100%" }}
+            />
+          </label>
+        </div>
+
+        <div className="supply-metrics" aria-live="polite">
+          {[
+            ["Potential review reduction", "86.91%"],
+            ["Positive deviations captured", "69.79%"],
+            ["Conventional review hours", conventionalHours.toFixed(1)],
+            ["Prioritized review hours", prioritizedHours.toFixed(1)],
+            ["Potential hours released", releasedHours.toFixed(1)],
+            ["Equivalent labor capacity", currency.format(laborCapacityValue)],
+          ].map(([label, value]) => (
+            <div className="supply-metric" key={label}>
+              <small>{label}</small>
+              <strong>{value}</strong>
+            </div>
+          ))}
+        </div>
+
+        <p className="study-note">
+          Illustrative assumptions, not measured savings.
+          Approximately 30.21% of positive deviations
+          remain outside the priority queue.
+          Released labor capacity does not necessarily
+          translate into cash savings.
+        </p>
+
       </div>
 
       <p className="study-note">

@@ -5,19 +5,37 @@ const repository =
 
 export const shipmentCaseStudy: CaseStudy = {
   subtitle:
-    "Shipment-level financial reconciliation, predictive modeling, explainable AI and logistics investigation intelligence.",
+    "Estimate shipment expenditure, investigate financial deviations and prioritize management action.",
 
-  status: "Audited and reproducible analytical prototype",
+  status: "Cloud-hosted decision-support prototype",
 
   summary:
-    "Developed an end-to-end logistics intelligence framework that transforms historical SCMS delivery records into validated shipment-level data, evaluates machine learning generalization, explains model predictions and prioritizes retrospective shipment investigations.",
+    "Built an end-to-end logistics decision-support application that transforms raw shipment records into validated financial data, generates model-based cost estimates, reconciles actual expenditure and prioritizes investigations. A manager-operated workspace and business impact simulator translate analytical results into actionable decisions without requiring programming knowledge.",
 
   github: repository,
 
+  liveApplication:
+    "https://logistics-cost-intelligence.streamlit.app",
+
   documentation:
-    `${repository}/blob/d53ae4a/docs/model-evaluation.md`,
+    `${repository}/blob/982bfba/docs/business-workflow.md`,
 
   metrics: [
+    {
+      value: "86.91%",
+      label: "Potential detailed review reduction",
+      context: "Random holdout: 157 of 1,199 shipments prioritized",
+    },
+    {
+      value: "69.79%",
+      label: "Positive deviations captured",
+      context: "Random holdout priority population",
+    },
+    {
+      value: "8",
+      label: "Interactive application pages",
+      context: "Business workspace and analytical tools",
+    },
     {
       value: "10,324",
       label: "Raw line items",
@@ -69,9 +87,9 @@ export const shipmentCaseStudy: CaseStudy = {
       context: "Scenario-specific test records",
     },
     {
-      value: "67/67",
+      value: "119/119",
       label: "Automated tests",
-      context: "Recorded engineering validation",
+      context: "Local and clean-checkout verification",
     },
     {
       value: "12/12",
@@ -92,7 +110,11 @@ export const shipmentCaseStudy: CaseStudy = {
     "Retrospective risk prioritization",
     "Global and local TreeSHAP explainability",
     "Analytical report generation",
-    "Streamlit decision-support dashboard",
+    "Target-independent cost estimation",
+    "Actual expenditure reconciliation",
+    "Management recommendations and review exports",
+    "Business impact simulation",
+    "Cloud-hosted Streamlit application",
   ],
 
   sections: [
@@ -199,7 +221,7 @@ export const shipmentCaseStudy: CaseStudy = {
       title: "Application engineering",
       paragraphs: [
         "The Streamlit application consumes verified analytical reports and supports all four evaluation scenarios.",
-        "It provides investigation filters, shipment-level explanations and CSV exports without claiming live model inference.",
+        "The application includes a manager-operated workspace with target-independent model inference, historical demonstration and custom shipment modes. Users can confirm estimates, enter actual expenditure, calculate variance and receive investigation recommendations.",
       ],
       bullets: [
         "Executive Overview",
@@ -208,6 +230,37 @@ export const shipmentCaseStudy: CaseStudy = {
         "Shipment Investigation",
         "SHAP Explainability",
         "Sensitivity and Methodology",
+        "Shipment Cost Workspace",
+        "Business Impact Simulator",
+      ],
+    },
+    {
+      title: "Manager-operated expenditure workflow",
+      paragraphs: [
+        "A user enters shipment planning information and generates an exploratory cost estimate using the trained temporal XGBoost model. The estimate is confirmed within the application session before actual freight and insurance expenditure are entered.",
+        "The application calculates financial variance, reference-based risk scores and investigation recommendations. Historical replay and custom shipment modes are supported.",
+      ],
+      bullets: [
+        "Enter shipment planning information.",
+        "Generate and confirm a model-based estimate.",
+        "Record actual freight and insurance expenditure.",
+        "Calculate variance and investigation priority.",
+        "Review recommended actions and export results.",
+      ],
+    },
+    {
+      title: "Verified historical business demonstration",
+      paragraphs: [
+        "Historical shipment DN-3489 is a 935 kg Air Charter shipment to Nigeria. Local verification reproduced an estimated expenditure of $14,588.13 against actual expenditure of $49,230.61.",
+        "The positive variance of $34,642.48 and investigation score of 96.38 out of 100 result in a critical review classification. This is an investigation indicator, not a confirmed overcharge.",
+      ],
+    },
+    {
+      title: "Operational business impact",
+      paragraphs: [
+        "Restricting detailed reviews to the 157 high and critical shipments in the random holdout would reduce detailed review volume by 86.91%, while retaining 69.79% of observed positive deviations in the priority queue.",
+        "At an assumed 30 minutes per review and $25 hourly analyst cost, the strategy could release 521 analyst hours, equivalent to $13,025 of labor capacity. These are illustrative calculations rather than measured commercial outcomes.",
+        "Approximately 30.21% of positive deviations remain outside the priority population. Routine financial controls remain necessary.",
       ],
     },
     {
@@ -215,7 +268,7 @@ export const shipmentCaseStudy: CaseStudy = {
       paragraphs: [
         "The complete analytical pipeline was regenerated from raw data in an isolated Git worktree using a clean Python environment.",
         "All 12 analytical reports were reproduced and all 67 automated tests passed. Numerical comparison used relative tolerance 1e-5 and absolute tolerance 1e-4, excluding runtime columns.",
-        "The audited repository version is d53ae4a. Verification was conducted on macOS ARM64 using Python 3.12 environments.",
+        "The original analytical audit was recorded at d53ae4a. The expanded business application subsequently passed 119 automated tests, including clean-checkout verification. All four packaged model artifacts passed SHA-256 integrity checks. The cloud import fix was published at 982bfba.",
       ],
     },
     {
@@ -232,14 +285,18 @@ export const shipmentCaseStudy: CaseStudy = {
         "Risk scores are not calibrated probabilities.",
         "SHAP explanations are not causal relationships.",
         "Scenario test populations may overlap.",
-        "Cross-platform reproducibility remains unverified.",
+        "Full cross-platform analytical reproduction remains unverified.",
+        "Confirmed estimates persist only within the application session.",
+        "Invoice extraction and ERP integration are not implemented.",
+        "Custom estimates are exploratory and not validated current-market quotations.",
+        "Commercial savings and production-scale performance have not been established.",
       ],
     },
     {
       title: "Business implications",
       paragraphs: [
         "The project demonstrates how shipment-level data integrity, predictive analytics and explainability can support transparent logistics investigations.",
-        "Its strongest contribution is the integration of financial reconciliation, rigorous model evaluation and evidence-based investigation prioritization into a reproducible analytical system.",
+        "Its strongest contribution is the integration of financial reconciliation, rigorous model evaluation and explainable investigation prioritization into a manager-operated business application.",
       ],
     },
   ],

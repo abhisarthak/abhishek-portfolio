@@ -20,6 +20,18 @@ export default function CaseStudy({
         <p>{study.summary}</p>
 
         <div className="study-actions">
+          {study.liveApplication && (
+            <a
+              href={study.liveApplication}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="button button-primary"
+            >
+              Launch live application
+              <ArrowUpRight size={16} />
+            </a>
+          )}
+
           {study.github && (
             <a
               href={study.github}

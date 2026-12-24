@@ -31,6 +31,7 @@ export type CaseStudy = {
   benchmarks?: Benchmark[];
   github?: string;
   documentation?: string;
+  liveApplication?: string;
 };
 
 export const caseStudies: Record<string, CaseStudy> = {
