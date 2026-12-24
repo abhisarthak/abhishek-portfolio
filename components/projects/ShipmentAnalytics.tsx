@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 
 const scenarios = [
   {
@@ -71,6 +72,46 @@ export default function ShipmentAnalytics() {
 
   return (
     <section className="study-section">
+      <p className="eyebrow">Working business application</p>
+
+      <h2>From shipment data to management decisions</h2>
+
+      {[
+        {
+          file: "dashboard-overview.png",
+          title: "Executive intelligence dashboard",
+          description: "Validated expenditure, shipment coverage and held-out model performance.",
+          width: 1344,
+          height: 1134,
+        },
+        {
+          file: "business-results.png",
+          title: "Expenditure and investigation intelligence",
+          description: "Actual versus predicted expenditure, risk distribution and investigation concentration.",
+          width: 1336,
+          height: 944,
+        },
+      ].map((item) => (
+        <figure key={item.file} style={{ margin: "1.5rem 0" }}>
+          <h3>{item.title}</h3>
+          <Image
+            src={`/images/projects/shipment-cost-prediction/${item.file}`}
+            alt={item.title}
+            width={item.width}
+            height={item.height}
+            sizes="(max-width: 768px) 100vw, 1100px"
+            style={{
+              width: "100%",
+              height: "auto",
+              borderRadius: "12px",
+            }}
+          />
+          <figcaption className="study-note">
+            {item.description}
+          </figcaption>
+        </figure>
+      ))}
+
       <p className="eyebrow">Interactive analytical evidence</p>
       <h2>Model generalization explorer</h2>
 
