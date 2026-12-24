@@ -2,43 +2,11 @@
 
 import { useState } from "react";
 
-const strategies = [
-  {
-    name: "ML probability ranking",
-    selected: 33,
-    hours: 148,
-    abnormal: 33,
-    benefit: 1938618.58,
-  },
-  {
-    name: "Economic ranking",
-    selected: 29,
-    hours: 148,
-    abnormal: 29,
-    benefit: 1772662.75,
-  },
-  {
-    name: "Benefit per hour ranking",
-    selected: 37,
-    hours: 110,
-    abnormal: 32,
-    benefit: 1812322.86,
-  },
-  {
-    name: "Economic MILP",
-    selected: 37,
-    hours: 148,
-    abnormal: 36,
-    benefit: 2101517.10,
-  },
-  {
-    name: "Risk-constrained MILP",
-    selected: 37,
-    hours: 148,
-    abnormal: 36,
-    benefit: 2101517.10,
-  },
-];
+import Image from "next/image";
+import audit from "../../data/pump-audit-results.json";
+
+const strategies = audit.strategies;
+const models = audit.models;
 
 const currency = (value: number) =>
   new Intl.NumberFormat("en-IN", {
@@ -60,6 +28,103 @@ export default function PumpAnalytics() {
 
   return (
     <div className="pump-analytics">
+
+      <section className="study-section">
+        <p className="eyebrow">Working application</p>
+        <h2>From equipment data to business decisions</h2>
+
+        <p>
+          The interactive maintenance planner allows business
+          users to configure financial assumptions, available
+          maintenance hours and operational risk requirements
+          without retraining the machine learning model.
+        </p>
+
+        <figure>
+          <Image
+            src="/images/projects/industrial-maintenance/dashboard-overview.png"
+            alt="Industrial Maintenance Intelligence application overview"
+            width={1434}
+            height={1134}
+            style={{ width: "100%", height: "auto", borderRadius: "12px" }}
+          />
+          <figcaption>
+            Interactive maintenance decision-support application.
+          </figcaption>
+        </figure>
+
+        <figure>
+          <Image
+            src="/images/projects/industrial-maintenance/business-results.png"
+            alt="Maintenance optimization results showing modeled economic benefit and risk coverage"
+            width={1460}
+            height={934}
+            style={{ width: "100%", height: "auto", borderRadius: "12px" }}
+          />
+          <figcaption>
+            Default scenario: INR 21.02 lakh modeled net benefit,
+            37 selected candidates and 148 maintenance hours.
+          </figcaption>
+        </figure>
+
+        <p className="supply-note">
+          Demonstrated using historical industrial pump recordings.
+          Financial benefits are modeled scenario results,
+          not realized industrial savings.
+        </p>
+
+        <p>
+          <a
+            href="https://github.com/abhisarthak/industrial-maintenance-intelligence/releases/tag/v1.2.1"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Explore the final application release (v1.2.1)
+          </a>
+        </p>
+      </section>
+
+      <section className="study-section">
+        <p className="eyebrow">Model benchmarking</p>
+        <h2>Machine learning comparison</h2>
+
+        <div className="supply-table-wrapper">
+          <table className="supply-table">
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Accuracy</th>
+                <th>Precision</th>
+                <th>Recall</th>
+                <th>F1 score</th>
+                <th>ROC-AUC</th>
+                <th>Brier score</th>
+              </tr>
+            </thead>
+            <tbody>
+              {models.map((model) => (
+                <tr key={model.name}>
+                  <td>{model.name}</td>
+                  <td>{(model.accuracy * 100).toFixed(2)}%</td>
+                  <td>{(model.precision * 100).toFixed(2)}%</td>
+                  <td>{(model.recall * 100).toFixed(2)}%</td>
+                  <td>{(model.f1 * 100).toFixed(2)}%</td>
+                  <td>{model.auc.toFixed(4)}</td>
+                  <td>{model.brier.toFixed(4)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <p className="supply-note">
+          Random Forest achieved the highest observed accuracy,
+          F1 score and ROC-AUC on the historical recording-level
+          test split. Its advantage over Logistic Regression was
+          not statistically significant in the paired audit.
+          These results do not establish performance on new equipment.
+        </p>
+      </section>
 
       <section className="study-section">
         <p className="eyebrow">Classification evaluation</p>
@@ -265,6 +330,8 @@ export default function PumpAnalytics() {
                 <th>Selected</th>
                 <th>Hours</th>
                 <th>Abnormal selected</th>
+                <th>High-risk selected</th>
+                <th>Risk policy</th>
                 <th>Modeled benefit</th>
               </tr>
             </thead>
@@ -275,6 +342,8 @@ export default function PumpAnalytics() {
                   <td>{strategy.selected}</td>
                   <td>{strategy.hours}</td>
                   <td>{strategy.abnormal}</td>
+                  <td>{strategy.highRisk}</td>
+                  <td>{strategy.riskCompliant ? "Satisfied" : "Not satisfied"}</td>
                   <td>{currency(strategy.benefit)}</td>
                 </tr>
               ))}
@@ -284,12 +353,12 @@ export default function PumpAnalytics() {
 
         <div className="supply-metrics">
           <div className="supply-metric">
-            <small>Additional modeled benefit</small>
-            <strong>{currency(162898.52)}</strong>
+            <small>Additional benefit over best feasible heuristic</small>
+            <strong>{currency(audit.additionalBenefit)}</strong>
           </div>
           <div className="supply-metric">
-            <small>Improvement over ML ranking</small>
-            <strong>8.40%</strong>
+            <small>Improvement over best feasible heuristic</small>
+            <strong>{audit.improvementPct.toFixed(2)}%</strong>
           </div>
           <div className="supply-metric">
             <small>Optimality audit difference</small>

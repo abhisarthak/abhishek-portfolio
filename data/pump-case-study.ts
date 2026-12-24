@@ -2,29 +2,39 @@ import type { CaseStudy } from "./case-studies";
 
 export const pumpCaseStudy: CaseStudy = {
   subtitle:
-    "Industrial AI, acoustic signal processing, explainable machine learning and maintenance optimization",
+    "Turning equipment condition data into better business decisions.",
 
-  status: "Validated research prototype",
+  status: "Verified research prototype | v1.2.1",
 
   summary:
-    "An integrated industrial decision-support framework combining acoustic condition classification, TreeSHAP explainability, economic decision modeling and resource-constrained maintenance optimization.",
+    "An interactive industrial decision-support application that helps maintenance teams evaluate equipment conditions, model financial consequences and prioritize maintenance activities under limited capacity and risk constraints. Demonstrated using historical industrial pump recordings.",
 
   github:
-    "https://github.com/abhisarthak/industrial-pump-failure-prediction",
+    "https://github.com/abhisarthak/industrial-maintenance-intelligence",
 
   documentation:
-    "https://github.com/abhisarthak/industrial-pump-failure-prediction/blob/main/docs/verification-report.md",
+    "https://github.com/abhisarthak/industrial-maintenance-intelligence/blob/v1.2.1/docs/final-verification-report.md",
 
   metrics: [
     {
-      value: "868",
-      label: "Acoustic recordings",
-      context: "Four MIMII pump identifiers",
+      value: "₹21.02 lakh",
+      label: "Modeled net benefit",
+      context: "Default maintenance optimization scenario",
     },
     {
-      value: "18",
-      label: "Acoustic features",
-      context: "Spectral, temporal and MFCC features",
+      value: "2.47%",
+      label: "Modeled improvement",
+      context: "Over best tested risk-compliant heuristic",
+    },
+    {
+      value: "100%",
+      label: "Maintenance-hour utilization",
+      context: "148 of 148 available hours",
+    },
+    {
+      value: "62.71%",
+      label: "High-risk coverage",
+      context: "37 of 59 high-risk candidates",
     },
     {
       value: "88.51%",
@@ -37,44 +47,34 @@ export const pumpCaseStudy: CaseStudy = {
       context: "83 of 91 abnormal test recordings",
     },
     {
-      value: "0.9597",
-      label: "ROC-AUC",
-      context: "Historical recording-level evaluation",
-    },
-    {
       value: "89.25%",
       label: "F1 score",
       context: "Abnormal-class classification",
     },
     {
-      value: "₹21.02 lakh",
-      label: "Modeled net benefit",
-      context: "Maintenance optimization scenario",
+      value: "0.9597",
+      label: "ROC-AUC",
+      context: "Historical recording-level evaluation",
     },
     {
-      value: "8.40%",
-      label: "Modeled improvement",
-      context: "Relative to ML probability ranking",
+      value: "868",
+      label: "Acoustic recordings",
+      context: "Four MIMII pump identifiers",
     },
     {
-      value: "148/148",
-      label: "Maintenance hours",
-      context: "Full modeled capacity utilization",
-    },
-    {
-      value: "97.30%",
-      label: "Selection precision",
-      context: "36 abnormal recordings among 37 selections",
+      value: "18",
+      label: "Acoustic features",
+      context: "Spectral, temporal and MFCC features",
     },
     {
       value: "15,624/15,624",
       label: "Feature values verified",
-      context: "Independent acoustic feature audit",
+      context: "Within specified numerical tolerances",
     },
     {
-      value: "32/32",
+      value: "77/77",
       label: "Automated tests",
-      context: "Analytical, integration and integrity tests",
+      context: "Recorded engineering verification",
     },
   ],
 
@@ -193,9 +193,9 @@ export const pumpCaseStudy: CaseStudy = {
     {
       title: "Maintenance strategy benchmarking",
       paragraphs: [
-        "Five maintenance strategies were compared using modeled economic benefit and resource utilization.",
+        "Eight maintenance strategies were audited using modeled economic benefit, resource utilization and high-risk coverage.",
         "Economic MILP and risk-constrained MILP both achieve INR 2,101,517.10, compared with INR 1,938,618.58 for ML probability ranking.",
-        "The optimized portfolio provides an 8.40% modeled improvement over ML ranking. The additional risk constraint does not reduce the optimal objective in this scenario.",
+        "The optimized portfolio improves modeled benefit by 8.40% over unconstrained ML ranking and 2.47% over the best tested risk-compliant heuristic. The ML ranking baseline does not satisfy the minimum high-risk coverage requirement.",
       ],
       bullets: [
         "ML probability ranking: INR 1,938,618.58.",
@@ -216,7 +216,7 @@ export const pumpCaseStudy: CaseStudy = {
     {
       title: "Application engineering",
       paragraphs: [
-        "The Streamlit dashboard presents verified offline analytical outputs rather than maintaining independent result calculations.",
+        "The Streamlit application combines verified historical analytical outputs with an interactive business planner that recalculates maintenance recommendations using configurable economic assumptions and operational constraints.",
         "It resolves the latest successfully published local run, verifies artifact fingerprints and falls back to committed reference results when no local run is available.",
         "The dashboard does not perform live acoustic inference.",
       ],
@@ -224,7 +224,13 @@ export const pumpCaseStudy: CaseStudy = {
         "Executive maintenance KPIs.",
         "Classification performance and confusion matrix.",
         "Probability evaluation.",
-        "Five-strategy comparison.",
+        "Maintenance strategy comparison.",
+        "Configurable failure consequences and maintenance costs.",
+        "Pump-identifier-level economic overrides.",
+        "Maintenance capacity and risk coverage controls.",
+        "Infeasibility diagnostics.",
+        "Capacity sensitivity analysis.",
+        "Scenario assumptions and strategy exports.",
         "Selected maintenance portfolio.",
         "Pump-identifier filtering.",
         "CSV portfolio export.",
@@ -241,9 +247,11 @@ export const pumpCaseStudy: CaseStudy = {
       ],
       bullets: [
         "13 analytical regression tests.",
-        "4 dashboard integration tests.",
+        "14 dashboard integration tests.",
         "15 additional integrity tests.",
-        "32 of 32 automated tests passed.",
+        "29 business engine tests.",
+        "6 risk-precision tests.",
+        "77 automated tests passed in the recorded engineering audit.",
         "Canonical label and partition verification.",
         "SHA-256 artifact fingerprints.",
         "Staged execution and atomic publication.",

@@ -19,11 +19,11 @@ const allProjects = [
   {
     id: "predictive-maintenance",
     number: "02",
-    title: "Industrial Pump Condition Monitoring & Maintenance Optimization",
+    title: "Industrial Maintenance Intelligence",
     category: "Machine Learning & Operations Research",
     industry: "Industrial Analytics",
     description:
-      "An explainable industrial decision-support framework integrating acoustic signal processing, Random Forest classification, SHAP explainability and resource-constrained maintenance optimization.",
+      "An AI-enabled decision-support application for evaluating equipment conditions, estimating economic consequences and prioritizing maintenance under resource and risk constraints.",
     technologies: [
       "Python",
       "Signal Processing",
@@ -33,7 +33,7 @@ const allProjects = [
       "SciPy",
       "Streamlit",
     ],
-    github: "https://github.com/abhisarthak/industrial-pump-failure-prediction",
+    github: "https://github.com/abhisarthak/industrial-maintenance-intelligence",
   },
   {
     id: "circular-supply-chain",

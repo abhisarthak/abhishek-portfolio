@@ -1,0 +1,126 @@
+{
+  "release": "v1.2.1",
+  "strategies": [
+    {
+      "name": "ML probability ranking",
+      "selected": 33,
+      "hours": 148.0,
+      "abnormal": 33,
+      "highRisk": 33,
+      "benefit": 1938618.5762124376,
+      "riskCompliant": false,
+      "resourceCompliant": true
+    },
+    {
+      "name": "Economic ranking",
+      "selected": 29,
+      "hours": 148.0,
+      "abnormal": 29,
+      "highRisk": 28,
+      "benefit": 1772662.7507753475,
+      "riskCompliant": false,
+      "resourceCompliant": true
+    },
+    {
+      "name": "Benefit/hour ranking",
+      "selected": 37,
+      "hours": 110.0,
+      "abnormal": 32,
+      "highRisk": 31,
+      "benefit": 1812322.8630548245,
+      "riskCompliant": false,
+      "resourceCompliant": true
+    },
+    {
+      "name": "Risk-aware probability greedy",
+      "selected": 36,
+      "hours": 148.0,
+      "abnormal": 35,
+      "highRisk": 36,
+      "benefit": 2050833.8546703972,
+      "riskCompliant": true,
+      "resourceCompliant": true
+    },
+    {
+      "name": "Risk-aware economic greedy",
+      "selected": 36,
+      "hours": 148.0,
+      "abnormal": 34,
+      "highRisk": 36,
+      "benefit": 2043479.3386996058,
+      "riskCompliant": true,
+      "resourceCompliant": true
+    },
+    {
+      "name": "Risk-aware benefit/hour greedy",
+      "selected": 37,
+      "hours": 120.0,
+      "abnormal": 34,
+      "highRisk": 36,
+      "benefit": 1890759.550370415,
+      "riskCompliant": true,
+      "resourceCompliant": true
+    },
+    {
+      "name": "Economic MILP",
+      "selected": 37,
+      "hours": 148.0,
+      "abnormal": 36,
+      "highRisk": 37,
+      "benefit": 2101517.097786164,
+      "riskCompliant": true,
+      "resourceCompliant": true
+    },
+    {
+      "name": "Risk-constrained MILP",
+      "selected": 37,
+      "hours": 148.0,
+      "abnormal": 36,
+      "highRisk": 37,
+      "benefit": 2101517.097786164,
+      "riskCompliant": true,
+      "resourceCompliant": true
+    }
+  ],
+  "models": [
+    {
+      "name": "Majority baseline",
+      "accuracy": 0.5229885057471264,
+      "precision": 0.5229885057471264,
+      "recall": 1.0,
+      "f1": 0.6867924528301886,
+      "auc": 0.5,
+      "brier": 0.47701149425287354
+    },
+    {
+      "name": "Logistic Regression",
+      "accuracy": 0.867816091954023,
+      "precision": 0.8541666666666666,
+      "recall": 0.9010989010989011,
+      "f1": 0.8770053475935828,
+      "auc": 0.944922547332186,
+      "brier": 0.09570116030128331
+    },
+    {
+      "name": "Decision Tree",
+      "accuracy": 0.8103448275862069,
+      "precision": 0.79,
+      "recall": 0.8681318681318682,
+      "f1": 0.8272251308900523,
+      "auc": 0.8985171455050973,
+      "brier": 0.13646837904317918
+    },
+    {
+      "name": "Random Forest",
+      "accuracy": 0.8850574712643678,
+      "precision": 0.8736842105263158,
+      "recall": 0.9120879120879121,
+      "f1": 0.8924731182795699,
+      "auc": 0.9596848934198332,
+      "brier": 0.0844066091954023
+    }
+  ],
+  "bestFeasibleHeuristic": 2050833.8546703972,
+  "improvementPct": 2.4713480811887845,
+  "additionalBenefit": 50683.24311576667
+}
