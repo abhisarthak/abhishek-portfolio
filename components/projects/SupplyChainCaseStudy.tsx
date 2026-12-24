@@ -1,61 +1,32 @@
 import Link from "next/link";
+import Image from "next/image";
 import SupplyChainScenarios from "./SupplyChainScenarios";
 
 const repository =
   "https://github.com/abhisarthak/AI-Driven-Circular-Supply-Chain-Optimization";
 
 const metrics = [
-  ["1,550,922", "Raw relational records"],
-  ["96,470", "Valid delivered orders"],
-  ["110,189", "Processed order-item records"],
-  ["5,567", "Simulated returned items"],
-  ["27,835", "Binary decision variables"],
-  ["33,407", "Explicit constraints"],
-  ["R$391,321.05", "Balanced modeled recovery value"],
-  ["90.01%", "Balanced non-disposal rate"],
-  ["0.4806%", "Gain over feasible greedy baseline"],
-  ["Zero", "LP integrality gap within tolerance"],
-  ["14/14", "Regression tests passed"],
-  ["6/6", "Dashboard sections validated"],
+  ["R$391,321.05", "Modeled net recovery value"],
+  ["5,567", "Simulated products allocated"],
+  ["90.01%", "Non-disposal rate"],
+  ["R$1,871.69", "Incremental value over greedy"],
+  ["30/30", "Optimal stochastic scenarios"],
+  ["118", "Automated tests passed"],
+  ["96,470", "Historical delivered orders"],
+  ["110,189", "Historical order items"],
+  ["20,016", "Eligible binary variables"],
+  ["5,572", "Live model constraints"],
+  ["0.6835", "Retrospective ML ROC-AUC"],
+  ["v1.0.0", "Stable public release"],
 ];
 
 const architecture = [
-  [
-    "01",
-    "Data engineering",
-    "Nine relational datasets, order reconciliation, feature engineering and delivery labels.",
-  ],
-  [
-    "02",
-    "Stochastic inventory optimization",
-    "Normal demand modeling, expected profit, grid search and analytical optimization.",
-  ],
-  [
-    "03",
-    "Predictive analytics",
-    "Logistic Regression, Random Forest, XGBoost, threshold analysis and chronological validation.",
-  ],
-  [
-    "04",
-    "Return simulation",
-    "Heuristic return probabilities, simulated recovery conditions and reproducible random sampling.",
-  ],
-  [
-    "05",
-    "Prescriptive optimization",
-    "Binary allocation, eligibility, processing capacity, disposal constraints and CBC solver.",
-  ],
-  [
-    "06",
-    "Decision intelligence",
-    "Feasible benchmarks, LP relaxation, policy trade-offs, shadow prices and capacity planning.",
-  ],
-];
-
-const modelRows = [
-  ["Logistic Regression", "0.649499", "0.142789"],
-  ["Random Forest", "0.728005", "0.220320"],
-  ["XGBoost", "0.733850", "0.224365"],
+  ["01", "Business data", "Upload returned-product CSV data or select a demonstration dataset."],
+  ["02", "Input validation", "Validate identifiers, prices, freight costs and recovery conditions."],
+  ["03", "Business configuration", "Configure processing capacities, disposal limits and recovery economics."],
+  ["04", "Live optimization", "Calculate the optimal feasible recovery allocation using MILP and CBC."],
+  ["05", "Strategy comparison", "Compare feasible rule-based, economic greedy and optimized decisions."],
+  ["06", "Management delivery", "Review financial results, capacity utilization and downloadable allocation reports."],
 ];
 
 const capacityRows = [
@@ -110,13 +81,12 @@ export default function SupplyChainCaseStudy() {
             Operations Research / Supply Chain Intelligence
           </p>
 
-          <h1>AI-Driven Circular Supply Chain Optimization</h1>
+          <h1>Circular Supply Chain Intelligence</h1>
 
           <p>
-            A reproducible research prototype integrating historical
-            e-commerce analytics, stochastic inventory optimization,
-            machine learning, mixed-integer programming and capacity
-            planning.
+            A deployed decision-support application that transforms
+            returned-product data into economically optimized
+            recovery plans under operational constraints.
           </p>
 
           <div className="tags">
@@ -137,6 +107,22 @@ export default function SupplyChainCaseStudy() {
 
           <div className="supply-actions">
             <a
+              href="https://circular-supply-chain-intelligence.streamlit.app/"
+              className="button button-primary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Launch live application
+            </a>
+            <a
+              href={`${repository}/releases/tag/v1.0.0`}
+              className="button button-secondary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Release v1.0.0
+            </a>
+            <a
               href={repository}
               className="button button-primary"
               target="_blank"
@@ -146,7 +132,7 @@ export default function SupplyChainCaseStudy() {
             </a>
 
             <a
-              href={`${repository}/blob/3844640/docs/VALIDATION_REPORT.md`}
+              href={`${repository}/blob/v1.0.0/docs/VALIDATION_REPORT.md`}
               className="button"
               target="_blank"
               rel="noreferrer"
@@ -155,7 +141,7 @@ export default function SupplyChainCaseStudy() {
             </a>
 
             <a
-              href={`${repository}/blob/3844640/docs/REPRODUCTION_GUIDE.md`}
+              href={`${repository}/blob/v1.0.0/docs/REPRODUCTION_GUIDE.md`}
               className="button"
               target="_blank"
               rel="noreferrer"
@@ -169,22 +155,18 @@ export default function SupplyChainCaseStudy() {
 
           <section className="study-section">
             <p className="eyebrow">Executive summary</p>
-            <h2>From prediction to prescriptive decisions</h2>
-
+            <h2>From business data to actionable recovery decisions</h2>
             <p>
-              The project investigates complementary supply chain
-              decisions: inventory planning, delivery-risk
-              prioritization, circular recovery allocation and
-              processing-capacity expansion.
+              The application helps reverse-logistics managers determine
+              whether returned products should be resold, repaired,
+              refurbished, recycled or disposed of while maximizing
+              modeled net recovery value.
             </p>
-
             <p>
-              The strongest contributions are reproducible
-              optimization, feasible benchmarking, economic
-              trade-off analysis and transparent assessment of
-              predictive limitations.
+              Managers can upload business data, configure operational
+              constraints, run optimization and download actionable
+              recovery plans without writing code.
             </p>
-
             <div className="supply-metrics">
               {metrics.map(([value, label]) => (
                 <div className="supply-metric" key={label}>
@@ -193,12 +175,46 @@ export default function SupplyChainCaseStudy() {
                 </div>
               ))}
             </div>
-
             <p className="supply-note">
-              Historical order data and simulated returns are
-              distinct populations. Economic results are modeled
-              values, not realized savings.
+              Financial outcomes are modeled, not realized commercial
+              savings. Historical orders and simulated returns are
+              distinct populations.
             </p>
+          </section>
+
+          <section className="study-section">
+            <p className="eyebrow">Working application</p>
+            <h2>Manager-operated recovery workspace</h2>
+            <p>
+              Actual application screenshots showing the business
+              input interface and optimization results.
+            </p>
+
+            <figure className="my-6">
+              <Image
+                src="/images/projects/circular-supply-chain/dashboard-overview.png"
+                alt="Circular supply chain live recovery workspace"
+                width={1600}
+                height={1200}
+                className="w-full h-auto rounded-xl border border-slate-200"
+              />
+              <figcaption className="mt-3 text-sm text-slate-500">
+                Business data selection and recovery workspace.
+              </figcaption>
+            </figure>
+
+            <figure className="my-6">
+              <Image
+                src="/images/projects/circular-supply-chain/business-results.png"
+                alt="Validated recovery optimization and management results"
+                width={1600}
+                height={1200}
+                className="w-full h-auto rounded-xl border border-slate-200"
+              />
+              <figcaption className="mt-3 text-sm text-slate-500">
+                Optimization results and financial decision support.
+              </figcaption>
+            </figure>
           </section>
 
           <section className="study-section">
@@ -236,9 +252,9 @@ export default function SupplyChainCaseStudy() {
             </div>
 
             <p className="supply-note">
-              These modules are complementary analytical
-              components, not a fully coupled operational
-              pipeline.
+              The recovery workflow is executable end to end.
+              Delivery-risk prediction and stochastic inventory
+              research remain separate analytical modules.
             </p>
           </section>
 
@@ -326,57 +342,12 @@ export default function SupplyChainCaseStudy() {
 
           <section className="study-section">
             <p className="eyebrow">05 / Predictive analytics</p>
-            <h2>Historical machine learning evaluation</h2>
-
+            <h2>Delivery-risk intelligence</h2>
             <p>
-              Logistic Regression, Random Forest and XGBoost
-              were evaluated for identifying late deliveries.
-              Class imbalance makes accuracy alone an
-              insufficient performance measure.
-            </p>
-
-            <StudyTable
-              headers={[
-                "Classifier",
-                "ROC-AUC",
-                "Average precision",
-              ]}
-              rows={modelRows}
-            />
-
-            <h3>Threshold-based intervention analysis</h3>
-
-            <p>
-              At a historical threshold of 0.10, XGBoost
-              flagged 4,498 of 19,294 test orders and captured
-              847 of 1,565 actual late deliveries.
-            </p>
-
-            <StudyTable
-              headers={["Metric", "Result"]}
-              rows={[
-                ["Monitoring workload", "23.31%"],
-                ["Late delivery recall", "54.12%"],
-                ["Risk concentration lift", "2.32x"],
-              ]}
-            />
-
-            <p className="supply-note">
-              The threshold was examined using the historical
-              test set. These results are exploratory and do
-              not establish future operational performance.
-            </p>
-          </section>
-
-          <section className="study-section">
-            <p className="eyebrow">06 / Temporal validation</p>
-            <h2>Testing chronological generalization</h2>
-
-            <p>
-              A chronological evaluation used approval
-              timestamps and label availability checks.
-              Random Forest was selected through the
-              chronological evaluation procedure.
+              Logistic regression, random forest and XGBoost were
+              investigated using chronological evaluation and
+              label-availability controls. The final logistic
+              regression model uses 29 engineered features.
             </p>
 
             <StudyTable
@@ -384,26 +355,59 @@ export default function SupplyChainCaseStudy() {
               rows={[
                 ["Training", "64,403"],
                 ["Validation", "12,611"],
-                ["Test", "14,468"],
+                ["Retrospective test", "14,468"],
               ]}
             />
 
             <StudyTable
-              headers={["Chronological test metric", "Result"]}
+              headers={["Metric", "Logistic regression", "Business rule"]}
               rows={[
-                ["ROC-AUC", "0.516534"],
-                ["Average precision", "0.065729"],
-                ["Recall", "19.8953%"],
-                ["Monitoring workload", "23.9425%"],
-                ["Risk concentration lift", "0.830961"],
+                ["ROC-AUC", "0.6835", "0.7865"],
+                ["Average precision", "0.1133", "0.2970"],
+                ["Monitoring workload", "25%", "25%"],
+                ["Late orders identified", "405", "635"],
+                ["Recall", "42.41%", "66.49%"],
+                ["Risk concentration lift", "1.70x", "2.66x"],
               ]}
             />
 
             <p>
-              The chronological results show weak predictive
-              generalization. The current classifier does not
-              establish sufficient usefulness for operational
-              deployment.
+              The simple business rule outperformed the ML model
+              on the final retrospective period at equal workload.
+              Model selection must therefore consider business
+              baselines, not predictive complexity alone.
+            </p>
+
+            <p className="supply-note">
+              The evaluation period was previously examined.
+              Prospective performance and live ML inference
+              have not been established.
+            </p>
+          </section>
+
+          <section className="study-section">
+            <p className="eyebrow">06 / Robustness validation</p>
+            <h2>Performance across stochastic return scenarios</h2>
+
+            <StudyTable
+              headers={["Validation metric", "Result"]}
+              rows={[
+                ["Independent simulation seeds", "30"],
+                ["Strategy evaluations", "90"],
+                ["Optimal scenarios", "30/30"],
+                ["Mean optimized recovery value", "R$395,339.68"],
+                ["Mean gain over economic greedy", "0.4966%"],
+                ["Mean absolute gain over greedy", "R$1,950.79"],
+                ["Minimum gain over greedy", "0.4170%"],
+                ["Maximum gain over greedy", "0.5822%"],
+                ["Mean non-disposal rate", "90.0085%"],
+              ]}
+            />
+
+            <p className="supply-note">
+              Robustness covers random return selection under fixed
+              economic and capacity assumptions, not all possible
+              commercial operating conditions.
             </p>
           </section>
 
@@ -472,9 +476,10 @@ export default function SupplyChainCaseStudy() {
             </p>
 
             <p>
-              The audited implementation contains 27,835
-              binary decision variables and 33,407 explicit
-              constraints.
+              The live implementation uses 20,016 eligible binary
+              decision variables and 5,572 constraints for
+              the balanced historical simulation, reproducing
+              the original audited objective.
             </p>
 
             <p className="supply-note">
@@ -595,28 +600,32 @@ export default function SupplyChainCaseStudy() {
 
           <section className="study-section">
             <p className="eyebrow">12 / Application engineering</p>
-            <h2>Decision-support dashboard</h2>
+            <h2>Live business decision engine</h2>
 
             <p>
-              The Streamlit application presents six
-              analytical sections using precomputed
-              verified results.
+              The deployed Streamlit application accepts external
+              CSV inputs and solves new recovery optimization
+              problems interactively.
             </p>
+
+            <StudyTable
+              headers={["Historical simulation financials", "Modeled value"]}
+              rows={[
+                ["Gross recovery revenue", "R$540,117.89"],
+                ["Processing cost", "R$60,854.23"],
+                ["Reverse freight cost", "R$87,942.61"],
+                ["Net recovery value", "R$391,321.05"],
+              ]}
+            />
 
             <ul>
-              <li>Executive Overview</li>
-              <li>Delivery Analytics</li>
-              <li>ML Evaluation</li>
-              <li>Recovery Optimization</li>
-              <li>Policy Trade-offs</li>
-              <li>Capacity Planning</li>
+              <li>Live CSV ingestion and input validation.</li>
+              <li>Configurable recovery economics and capacities.</li>
+              <li>Dynamic optimization and feasible benchmarks.</li>
+              <li>Financial reconciliation and capacity utilization.</li>
+              <li>Downloadable product allocations and reports.</li>
+              <li>Six supporting analytical dashboard sections.</li>
             </ul>
-
-            <p>
-              The application does not perform live model
-              inference or solve new optimization problems
-              interactively.
-            </p>
           </section>
 
           <section className="study-section">
@@ -626,22 +635,19 @@ export default function SupplyChainCaseStudy() {
             <StudyTable
               headers={["Validation characteristic", "Result"]}
               rows={[
-                ["Operating system", "macOS"],
-                ["Python", "3.12.14"],
-                ["PuLP", "3.3.2"],
-                ["Regression tests", "14/14 passed"],
-                ["Dashboard sections", "6/6 passed"],
-                ["Recorded test duration", "2.00 seconds"],
-                ["Broken Python requirements", "None"],
-                ["Audited repository commit", "3844640"],
+                ["Automated tests", "118 passed"],
+                ["Stochastic scenarios", "30/30 optimal"],
+                ["Release", "v1.0.0"],
+                ["Release commit", "f474bc0"],
+                ["Application", "Public Streamlit deployment"],
+                ["Optimization solver", "PuLP 3.3.2 / CBC"],
               ]}
             />
 
             <p>
-              Tests validate saved analytical results and
-              dashboard execution. They do not constitute
-              complete end-to-end retraining or production
-              testing.
+              Validation covers input handling, financial reconciliation,
+              optimization feasibility, benchmark comparisons,
+              report generation and application execution.
             </p>
           </section>
 
@@ -652,13 +658,13 @@ export default function SupplyChainCaseStudy() {
             <ul>
               <li>Returns and recovery conditions are simulated.</li>
               <li>Economic coefficients and capacities are assumed.</li>
-              <li>Chronological ML generalization is weak.</li>
+              <li>Retrospective ML performance does not establish prospective usefulness.</li>
               <li>Historical threshold analysis is exploratory.</li>
               <li>Historical analysis is restricted to delivered orders.</li>
               <li>Non-disposal rate is not environmental LCA.</li>
               <li>Economic values are not realized savings.</li>
               <li>Capacity expansion costs are not observed.</li>
-              <li>Cross-platform deployment remains unverified.</li>
+              <li>Production-scale performance and commercial integration remain unverified.</li>
               <li>Predictive and recovery components are not fully coupled.</li>
             </ul>
           </section>
@@ -676,10 +682,10 @@ export default function SupplyChainCaseStudy() {
             </p>
 
             <p>
-              Its contribution is a transparent and
-              reproducible analytical decision-support
-              prototype rather than a claim of production
-              deployment or measured commercial improvement.
+              The public application demonstrates end-to-end
+              delivery of a reproducible business decision-support
+              prototype, without claiming measured commercial
+              savings or production-grade readiness.
             </p>
 
             <div className="supply-actions">
@@ -693,7 +699,7 @@ export default function SupplyChainCaseStudy() {
               </a>
 
               <a
-                href={`${repository}/blob/3844640/docs/VALIDATION_REPORT.md`}
+                href={`${repository}/blob/v1.0.0/docs/VALIDATION_REPORT.md`}
                 className="button"
                 target="_blank"
                 rel="noreferrer"
