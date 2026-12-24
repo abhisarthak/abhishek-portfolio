@@ -5,19 +5,50 @@ const repository =
 
 export const hormuzCaseStudy: CaseStudy = {
   subtitle:
-    "Mathematical simulation of cascading vessel schedule delays and recovery policies under controlled maritime disruptions.",
+    "An end-to-end maritime decision intelligence platform combining predictive analytics, stochastic simulation, risk-aware optimization and research-grounded AI.",
 
-  status: "Independently verified M.Tech research framework",
+  status: "v2.0.1 | Cloud-deployed research prototype",
 
   summary:
-    "Developed a reproducible maritime research framework using historical vessel port-call records, controlled disruption scenarios, deterministic delay propagation and comparative recovery-policy simulation. The research includes independent computational replay, elapsed-time-bounded sensitivity analysis and an interactive decision-support dashboard.",
+    "Developed a manager-operated decision-support platform that transforms maritime disruption scenarios into quantified risk assessments, economically feasible recovery recommendations and downloadable management reports. The application combines independently replayed mathematical research, chronological predictive validation, Monte Carlo simulation, economic policy selection and a LangGraph-orchestrated Gemini assistant with research retrieval.",
 
   github: repository,
 
   documentation:
-    `${repository}/blob/3620762/docs/verification-report.md`,
+    `${repository}/tree/v2.0.1/docs`,
 
   metrics: [
+    {
+      value: "28.02%",
+      label: "Modeled cost reduction",
+      context: "Reference economic scenario",
+    },
+    {
+      value: "$2,931.22",
+      label: "Expected modeled benefit",
+      context: "Per assessed port-call outcome",
+    },
+    {
+      value: "76.78%",
+      label: "Modeled delay reduction",
+      context: "Stochastic reference scenario, P2",
+    },
+    {
+      value: "23.26%",
+      label: "Predictive MAE improvement",
+      context: "Chronological test versus global median",
+    },
+    {
+      value: "15.1M",
+      label: "Simulated call-policy outcomes",
+      context: "5,000 reference replications",
+    },
+    {
+      value: "214/214",
+      label: "Automated tests passed",
+      context: "Release v2.0.1",
+    },
+
     {
       value: "604",
       label: "Historical port calls",
@@ -81,21 +112,95 @@ export const hormuzCaseStudy: CaseStudy = {
   ],
 
   architecture: [
-    "Historical maritime data ingestion",
-    "Vessel identifier and schema validation",
-    "Timestamp and provenance reconciliation",
-    "Port-call sequence construction",
-    "Controlled disruption scenario generation",
-    "Deterministic delay propagation",
-    "Five recovery-policy simulations",
-    "Independent call-level replay",
-    "Fixed-credit bounded sensitivity analysis",
-    "Adaptive bounded recovery analysis",
-    "Mathematical validation and reporting",
-    "Interactive maritime research dashboard",
+    "Historical maritime data ingestion and reconciliation",
+    "Chronological predictive model evaluation",
+    "Empirical port-dwell uncertainty estimation",
+    "Deterministic and stochastic delay propagation",
+    "Monte Carlo recovery-policy simulation",
+    "Expected delay and CVaR95 risk assessment",
+    "Constrained economic policy selection",
+    "LangGraph analytical orchestration",
+    "Research-grounded retrieval and generation",
+    "Manager-operated decision workspace",
+    "Downloadable policy comparisons and management briefs",
+    "Independent verification and human approval",
   ],
 
   sections: [
+    {
+      title: "Business problem",
+      paragraphs: [
+        "Maritime disruptions generate cascading schedule delays and potentially expensive recovery decisions. The fastest recovery strategy may not be the most economical.",
+        "Managers require a decision-support system that evaluates expected costs, disruption uncertainty, recovery budgets and downside risk before recommending a policy.",
+      ],
+    },
+    {
+      title: "Manager-operated decision intelligence",
+      paragraphs: [
+        "The deployed application provides an API-independent structured workspace and a restricted natural-language AI management assistant.",
+        "Users define disruption exposure, severity, delay costs, recovery budget and risk tolerance. The analytical engine evaluates five recovery policies and identifies the lowest-cost feasible alternative under the selected objective.",
+      ],
+      bullets: [
+        "Interactive disruption and financial scenario configuration.",
+        "Economic policy comparison and risk assessment.",
+        "Explicit infeasibility reporting without silently relaxing constraints.",
+        "Downloadable CSV comparisons and management decision briefs.",
+      ],
+    },
+    {
+      title: "Predictive analytics and uncertainty",
+      paragraphs: [
+        "A reconciled predictive dataset contains 1,008 port-call records. Chronological evaluation uses 202 final test observations.",
+        "The selected port-median estimator achieves a test MAE of 9.14 hours versus 11.91 hours for the global-median baseline, an improvement of 23.26%. More complex regression models were benchmarked during development.",
+        "Split-conformal intervals achieve 91.58% observed coverage on the final test set at a nominal 90% coverage level. This does not guarantee coverage under distribution shift.",
+      ],
+    },
+    {
+      title: "Stochastic disruption and risk simulation",
+      paragraphs: [
+        "The reference experiment evaluates five recovery policies over 5,000 Monte Carlo replications, producing 15.1 million simulated call-policy outcomes.",
+        "The simulation represents uncertain disruption exposure, severity and recovery effectiveness, with common random inputs across policies.",
+        "The fixed twelve-hour policy reduces expected mean delay by 76.78% relative to no recovery in the reference stochastic scenario. This is a conditional simulation result, not an operational forecast.",
+      ],
+    },
+    {
+      title: "Economic optimization and business value",
+      paragraphs: [
+        "For 25% disruption exposure, a 24-hour central shock, a hypothetical delay cost of $500 per hour, a $10,000 recovery budget and a 35-hour CVaR95 limit, the proportional 25% policy minimizes expected modeled cost at zero risk aversion.",
+        "Expected modeled cost decreases from $10,461.34 to $7,530.12, producing a modeled benefit of $2,931.22 or 28.02% per assessed port-call outcome.",
+        "The lowest-delay policy is not the lowest-cost policy. The economic layer explicitly evaluates this trade-off across five alternatives.",
+      ],
+    },
+    {
+      title: "Agentic AI and research-grounded reasoning",
+      paragraphs: [
+        "The Gemini assistant interprets natural-language management questions into structured analytical requests. LangGraph orchestrates validation, analytical execution, evidence retrieval and response assembly.",
+        "Numerical recommendations are produced by the analytical engine rather than invented by the language model. Missing parameters trigger clarification requests.",
+      ],
+      bullets: [
+        "Structured intent extraction and parameter validation.",
+        "Deterministic analytical tool execution.",
+        "Research document retrieval and grounded responses.",
+        "Transparent analytical execution trace.",
+        "Restricted AI demonstration access and session request safeguards.",
+      ],
+    },
+    {
+      title: "Deployment and engineering validation",
+      paragraphs: [
+        "Release v2.0.1 is deployed on Streamlit Cloud. Local and cloud reference-scenario results agree.",
+        "The software test suite passes 214 automated tests. The original mathematical research also retains its independent replay of 48,320 records with zero mismatches.",
+        "The application is a research prototype rather than a production maritime control system.",
+      ],
+    },
+    {
+      title: "Academic research foundation",
+      paragraphs: [
+        "The following sections preserve the original deterministic M.Tech research, mathematical formulation, independent replay and bounded sensitivity experiments.",
+        "The predictive, stochastic, economic and agentic layers are subsequent engineering extensions. Full operational vessel scheduling and warehouse release optimization remain future research directions.",
+      ],
+    },
+
     {
       title: "Research motivation",
       paragraphs: [
@@ -211,7 +316,7 @@ export const hormuzCaseStudy: CaseStudy = {
         "Port and berth capacity are not modeled.",
         "Fuel consumption and emissions are not evaluated.",
         "Navigational safety is not established.",
-        "Recovery costs and financial benefits are not measured.",
+        "Economic extensions use hypothetical recovery costs; realized financial benefits have not been measured.",
         "The complete DG-VSRP optimization framework remains future work.",
       ],
     },
