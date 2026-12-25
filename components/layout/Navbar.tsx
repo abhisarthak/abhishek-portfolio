@@ -1,39 +1,35 @@
 import Link from "next/link";
+import styles from "./Navbar.module.css";
 
 export default function Navbar() {
   const links = [
-    { label: "About", href: "/#about" },
-    { label: "Expertise", href: "/#expertise" },
     { label: "Experience", href: "/#experience" },
-    { label: "Projects", href: "/#projects" },
-    { label: "Education", href: "/#education" },
-    { label: "Resume", href: "/#resumes" },
+    { label: "Work", href: "/#projects" },
+    { label: "Résumés", href: "/#resumes" },
+    { label: "Contact", href: "/#contact" },
   ];
 
   return (
-    <header className="site-header">
+    <header className={styles.header}>
       <nav
-        className="container navigation"
+        className={styles.navigation}
         aria-label="Main navigation"
       >
-        <Link href="/" className="brand">
+        <Link
+          href="/"
+          className={styles.brand}
+          aria-label="Abhishek Kumar — Home"
+        >
           AK<span>.</span>
         </Link>
 
-        <div className="nav-links">
+        <div className={styles.links}>
           {links.map((link) => (
             <Link key={link.href} href={link.href}>
               {link.label}
             </Link>
           ))}
         </div>
-
-        <a
-          href="#contact"
-          className="button button-primary"
-        >
-          Get in touch
-        </a>
       </nav>
     </header>
   );

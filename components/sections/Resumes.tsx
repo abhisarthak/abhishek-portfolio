@@ -1,102 +1,83 @@
 import {
   FileText,
-  Eye,
   Download,
   ArrowUpRight,
 } from "lucide-react";
 
-import SectionHeading from "../ui/SectionHeading";
 import { resumes } from "../../data/resumes";
+import styles from "./CompactSections.module.css";
 
 export default function Resumes() {
   return (
-    <section id="resumes" className="section resume-section">
-      <div className="container">
-        <SectionHeading
-          label="06 / Professional Profiles"
-          title="Explore my professional profiles."
-          description="Targeted resumes reflecting my expertise across data science, mathematical optimization and applied artificial intelligence."
-        />
+    <section
+      id="resumes"
+      className={styles.section}
+      aria-labelledby="resumes-title"
+    >
+      <h2 id="resumes-title">
+        Professional résumés
+      </h2>
 
-        <div className="resume-grid">
-          {resumes.map((resume) => {
-            const pdfUrl = `/resumes/${resume.file}`;
+      <p className={styles.intro}>
+        Three targeted professional profiles.
+        Choose the one relevant to your requirements.
+      </p>
 
-            return (
-              <article
-                key={resume.id}
-                className="resume-card"
-              >
-                <div className="resume-card-header">
-                  <p className="eyebrow">
-                    Profile {resume.number}
-                  </p>
+      <div className={styles.list}>
+        {resumes.map((resume) => {
+          const pdfUrl = `/resumes/${resume.file}`;
 
-                  <FileText
-                    size={26}
-                    aria-hidden="true"
-                  />
-                </div>
+          return (
+            <article
+              key={resume.id}
+              className={styles.resumeRow}
+            >
+              <div className={styles.fileIcon}>
+                <FileText
+                  size={21}
+                  aria-hidden="true"
+                />
+              </div>
 
+              <div className={styles.resumeContent}>
                 <h3>{resume.title}</h3>
 
-                <p className="resume-description">
-                  {resume.description}
-                </p>
+                <p>{resume.description}</p>
 
-                <div className="resume-skills">
-                  {resume.skills.map((skill) => (
-                    <span key={skill}>{skill}</span>
-                  ))}
-                </div>
-
-                <div className="resume-projects">
-                  <h4>Featured projects</h4>
-
-                  <ul>
-                    {resume.projects.map((project) => (
-                      <li key={project}>{project}</li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="resume-actions">
-                  <a
-                    href={pdfUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="button button-primary"
-                    aria-label={`Preview ${resume.title} resume`}
-                  >
-                    <Eye size={17} aria-hidden="true" />
-                    Preview PDF
-                    <ArrowUpRight
-                      size={14}
-                      aria-hidden="true"
-                    />
-                  </a>
-
-                  <a
-                    href={pdfUrl}
-                    download={resume.file}
-                    className="button button-secondary"
-                    aria-label={`Download ${resume.title} resume`}
-                  >
-                    <Download
-                      size={17}
-                      aria-hidden="true"
-                    />
-                    Download
-                  </a>
-                </div>
-
-                <p className="resume-file-info">
+                <span className={styles.meta}>
                   PDF · 1 page
-                </p>
-              </article>
-            );
-          })}
-        </div>
+                </span>
+              </div>
+
+              <div className={styles.actions}>
+                <a
+                  href={pdfUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Preview ${resume.title} resume`}
+                >
+                  View
+                  <ArrowUpRight
+                    size={14}
+                    aria-hidden="true"
+                  />
+                </a>
+
+                <a
+                  href={pdfUrl}
+                  download={resume.file}
+                  aria-label={`Download ${resume.title} resume`}
+                >
+                  <Download
+                    size={16}
+                    aria-hidden="true"
+                  />
+                  Download
+                </a>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </section>
   );
