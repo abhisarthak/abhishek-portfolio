@@ -4,6 +4,19 @@ export const certificationGroups = [
     platform: "Coursera",
     courses: [
       {
+        title: "Unsupervised Learning, Recommenders, Reinforcement Learning",
+        issued: "December 2026",
+        credentialId: "ZLN37J5PDWE5",
+        credentialUrl: "https://coursera.org/verify/ZLN37J5PDWE5",
+        skills: [
+          "Unsupervised Learning",
+          "Recommender Systems",
+          "Reinforcement Learning",
+          "Clustering",
+          "Q-Learning",
+        ],
+      },
+      {
         title: "Supervised Machine Learning: Regression and Classification",
         issued: "November 2026",
         credentialId: "SBHGXPCVX9JF",
@@ -12,6 +25,25 @@ export const certificationGroups = [
           "Machine Learning",
           "Regression",
           "Classification",
+        ],
+      },
+    ],
+  },
+  {
+    institution: "Stanford Online & University of British Columbia",
+    platform: "Coursera",
+    courses: [
+      {
+        title: "Game Theory",
+        issued: "December 2026",
+        credentialId: "8ERE92XA16B8",
+        credentialUrl: "https://coursera.org/verify/8ERE92XA16B8",
+        skills: [
+          "Game Theory",
+          "Nash Equilibrium",
+          "Bayesian Games",
+          "Coalitional Games",
+          "Mathematical Modeling",
         ],
       },
     ],
