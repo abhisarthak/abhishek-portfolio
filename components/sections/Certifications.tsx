@@ -1,4 +1,7 @@
-import { certificationGroups } from "../../data/certifications";
+import {
+  certificationGroups,
+  certificationSpecializations,
+} from "../../data/certifications";
 import styles from "./Certifications.module.css";
 
 export default function Certifications() {
@@ -22,15 +25,71 @@ export default function Certifications() {
 
         <p className={styles.description}>
           Structured learning across machine learning,
-          data science, databases and programming.
+          decision science, data science, databases and programming.
         </p>
 
         <p className={styles.summary}>
           {total} course certificates
           {" · "}
+          {certificationSpecializations.length}{" "}
+          {certificationSpecializations.length === 1
+            ? "specialization"
+            : "specializations"}
+          {" · "}
           {certificationGroups.length} institution groups
         </p>
       </div>
+
+      <div className={styles.specializations}>
+        <h3 className={styles.categoryHeading}>
+          Completed specializations
+        </h3>
+
+        {certificationSpecializations.map((item) => (
+          <article
+            key={item.credentialId}
+            className={styles.specialization}
+          >
+            <div className={styles.courseHeader}>
+              <h4 className={styles.specializationTitle}>
+                {item.title}
+              </h4>
+              <span className={styles.date}>
+                {item.issued}
+              </span>
+            </div>
+
+            <p className={styles.specializationInstitution}>
+              {item.institution} · {item.platform}
+            </p>
+
+            <p className={styles.completion}>
+              {item.completedCourses} of {item.totalCourses} courses completed
+            </p>
+
+            <div className={styles.skills}>
+              {item.skills.map((skill) => (
+                <span key={skill}>{skill}</span>
+              ))}
+            </div>
+
+            <a
+              className={styles.credential}
+              href={item.credentialUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`View credential for ${item.title}`}
+            >
+              View credential
+              <span aria-hidden="true"> ↗</span>
+            </a>
+          </article>
+        ))}
+      </div>
+
+      <h3 className={styles.categoryHeading}>
+        Individual course certificates
+      </h3>
 
       <div className={styles.groups}>
         {certificationGroups.map((group) => (

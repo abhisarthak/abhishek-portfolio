@@ -1,8 +1,44 @@
+export const certificationSpecializations = [
+  {
+    title: "Machine Learning Specialization",
+    institution: "DeepLearning.AI & Stanford Online",
+    platform: "Coursera",
+    issued: "December 2026",
+    credentialId: "FYCNQP0FANV6",
+    credentialUrl:
+      "https://coursera.org/verify/specialization/FYCNQP0FANV6",
+    completedCourses: 3,
+    totalCourses: 3,
+    skills: [
+      "Machine Learning",
+      "Neural Networks",
+      "TensorFlow",
+      "Scikit-learn",
+      "Reinforcement Learning",
+      "Model Evaluation",
+    ],
+  },
+];
+
 export const certificationGroups = [
   {
     institution: "DeepLearning.AI & Stanford Online",
     platform: "Coursera",
     courses: [
+      {
+        title: "Advanced Learning Algorithms",
+        issued: "December 2026",
+        credentialId: "43OA4845K1V9",
+        credentialUrl: "https://coursera.org/verify/43OA4845K1V9",
+        skills: [
+          "Neural Networks",
+          "TensorFlow",
+          "Decision Trees",
+          "Random Forest",
+          "XGBoost",
+          "Model Evaluation",
+        ],
+      },
       {
         title: "Unsupervised Learning, Recommenders, Reinforcement Learning",
         issued: "December 2026",
