@@ -1,3 +1,4 @@
+import Certifications from "../sections/Certifications";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -351,7 +352,8 @@ export default function PortfolioHome() {
       </section>
 
       <div className={styles.embeddedSection}>
-        <Education />
+        <Certifications />
+      <Education />
       </div>
 
 
