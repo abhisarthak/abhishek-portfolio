@@ -279,7 +279,7 @@
 
 .project {
   display: grid;
-  grid-template-columns: 180px minmax(0, 1fr);
+  grid-template-columns: 220px minmax(0, 1fr);
   align-items: start;
   gap: 22px;
   padding: 22px 0;
@@ -297,19 +297,51 @@
 
 .previewLink {
   display: block;
+  border-radius: 10px;
+}
+
+.previewLink:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 4px;
 }
 
 .thumbnail {
-  position: relative;
+  box-sizing: border-box;
   aspect-ratio: 16 / 11;
+  display: flex;
+  padding: 8px;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: 10px;
   border: 1px solid var(--line);
-  background: #f8fafc;
+  background: #f1f5f7;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.thumbnailCanvas {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #fff;
 }
 
 .thumbnailImage {
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 160ms ease;
+}
+
+@media (hover: hover) {
+  .previewLink:hover .thumbnail {
+    border-color: #94a3b8;
+    box-shadow: 0 5px 16px rgb(15 23 42 / 7%);
+  }
+
+  .previewLink:hover .thumbnailImage {
+    transform: scale(1.015);
+  }
 }
 
 .thumbnailFallback {
@@ -484,26 +516,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .actions a {
+  .actions a, .thumbnail, .thumbnailImage {
     transition: none;
   }
-}
 
-.thumbnail {
-  aspect-ratio: 16 / 10;
-}
-
-.thumbnailImage {
-  object-fit: contain;
-  object-position: center;
-}
-
-.previewLink:hover .thumbnail {
-  border-color: #94a3b8;
-}
-
-@media (max-width: 600px) {
-  .thumbnail {
-    aspect-ratio: 16 / 9;
+  .previewLink:hover .thumbnailImage {
+    transform: none;
   }
 }

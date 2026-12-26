@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import ProductPreview from "./ProductPreview";
+import { projectPreviews } from "../../data/project-previews";
 
 const currency = new Intl.NumberFormat("en-US", {
   style: "currency",
@@ -56,53 +57,10 @@ export default function DoorAnalytics() {
         v1.1.0 cloud acceptance demonstration.
       </p>
 
-      <div style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))",
-        gap: "1.5rem",
-        alignItems: "start",
-        margin: "1.5rem 0 2.5rem",
-      }}>
-        <figure style={{ margin: 0 }}>
-          <Image
-            src="/images/projects/door-schedule-ai/dashboard-overview.png"
-            alt="Multi-source extraction summary and engineering review workspace"
-            width={882}
-            height={1206}
-            sizes="(max-width: 768px) 100vw, 50vw"
-            style={{
-              width: "100%",
-              height: "auto",
-              borderRadius: "10px",
-            }}
-          />
-          <figcaption className="study-note">
-            Multi-source recognition and human verification:
-            48 extracted records, 123 source agreements,
-            nine conflicts and three unresolved fields.
-          </figcaption>
-        </figure>
-
-        <figure style={{ margin: 0 }}>
-          <Image
-            src="/images/projects/door-schedule-ai/business-results.png"
-            alt="Commercial estimation dashboard showing synthetic benchmark pricing"
-            width={1308}
-            height={714}
-            sizes="(max-width: 768px) 100vw, 50vw"
-            style={{
-              width: "100%",
-              height: "auto",
-              borderRadius: "10px",
-            }}
-          />
-          <figcaption className="study-note">
-            Controlled commercial estimation: USD 1,000
-            benchmark subtotal, two priced openings and
-            47 pending items. Synthetic pricing only.
-          </figcaption>
-        </figure>
-      </div>
+      <ProductPreview
+        screens={projectPreviews["door-schedule-ai"]}
+        title="Door Schedule AI"
+      />
 
       <p className="eyebrow">Interactive analytical evidence</p>
       <h2>Recognition performance</h2>

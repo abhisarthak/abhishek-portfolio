@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 
-import Image from "next/image";
+import ProductPreview from "./ProductPreview";
+import { projectPreviews } from "../../data/project-previews";
 import audit from "../../data/pump-audit-results.json";
 
 const strategies = audit.strategies;
@@ -40,32 +41,10 @@ export default function PumpAnalytics() {
           without retraining the machine learning model.
         </p>
 
-        <figure>
-          <Image
-            src="/images/projects/industrial-maintenance/dashboard-overview.png"
-            alt="Industrial Maintenance Intelligence application overview"
-            width={1434}
-            height={1134}
-            style={{ width: "100%", height: "auto", borderRadius: "12px" }}
-          />
-          <figcaption>
-            Interactive maintenance decision-support application.
-          </figcaption>
-        </figure>
-
-        <figure>
-          <Image
-            src="/images/projects/industrial-maintenance/business-results.png"
-            alt="Maintenance optimization results showing modeled economic benefit and risk coverage"
-            width={1460}
-            height={934}
-            style={{ width: "100%", height: "auto", borderRadius: "12px" }}
-          />
-          <figcaption>
-            Default scenario: INR 21.02 lakh modeled net benefit,
-            37 selected candidates and 148 maintenance hours.
-          </figcaption>
-        </figure>
+        <ProductPreview
+          screens={projectPreviews["predictive-maintenance"]}
+          title="Industrial Maintenance Intelligence"
+        />
 
         <p className="supply-note">
           Demonstrated using historical industrial pump recordings.

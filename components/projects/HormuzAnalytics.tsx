@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import ProductPreview from "./ProductPreview";
+import { projectPreviews } from "../../data/project-previews";
 
 const experiments = [
   {
@@ -239,33 +240,6 @@ function EconomicDecisionExplorer() {
 }
 
 
-const applicationScreenshots = [
-  {
-    file: "dashboard-overview.png",
-    title: "Manager-operated decision workspace",
-    description:
-      "Configure disruption exposure, recovery budgets, delay costs and risk constraints without writing code.",
-    width: 1306,
-    height: 1044,
-  },
-  {
-    file: "business-results.png",
-    title: "Economic decisions and business value",
-    description:
-      "Compare five recovery policies using expected modeled costs, financial benefits and downside risk.",
-    width: 1378,
-    height: 1390,
-  },
-  {
-    file: "ai-assistant.png",
-    title: "Agentic AI management assistant",
-    description:
-      "Translate natural-language business questions into structured analytical requests through restricted AI demonstration access.",
-    width: 1366,
-    height: 1076,
-  },
-];
-
 function MaritimeApplicationGallery() {
   return (
     <section className="study-section">
@@ -277,32 +251,10 @@ function MaritimeApplicationGallery() {
         scenarios, economic analysis and research-grounded AI.
       </p>
 
-      {applicationScreenshots.map((item) => (
-        <figure
-          key={item.file}
-          style={{
-            margin: "32px 0",
-            breakInside: "avoid",
-          }}
-        >
-          <h3>{item.title}</h3>
-          <p>{item.description}</p>
-
-          <Image
-            src={`/images/projects/strait-of-hormuz/${item.file}`}
-            alt={item.title}
-            width={item.width}
-            height={item.height}
-            loading="eager"
-            style={{
-              width: "100%",
-              height: "auto",
-              borderRadius: "12px",
-              border: "1px solid #dbe3e8",
-            }}
-          />
-        </figure>
-      ))}
+      <ProductPreview
+        screens={projectPreviews["strait-of-hormuz"]}
+        title="Agentic Maritime Risk & Decision Intelligence"
+      />
 
       <p className="study-note">
         Screenshots from release v2.0.1. Financial results are

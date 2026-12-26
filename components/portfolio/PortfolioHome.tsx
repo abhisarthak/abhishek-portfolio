@@ -76,19 +76,21 @@ function ProjectThumbnail({
 
   return (
     <div className={styles.thumbnail}>
-      {available ? (
-        <Image
-          src={src}
-          alt={`${title} application preview`}
-          fill
-          sizes="(max-width: 600px) 100vw, 180px"
-          className={styles.thumbnailImage}
-        />
-      ) : (
-        <span className={styles.thumbnailFallback}>
-          {title}
-        </span>
-      )}
+      <div className={styles.thumbnailCanvas}>
+        {available ? (
+          <Image
+            src={src}
+            alt={`${title} application preview`}
+            fill
+            sizes="(max-width: 600px) 90vw, 220px"
+            className={styles.thumbnailImage}
+          />
+        ) : (
+          <span className={styles.thumbnailFallback}>
+            {title}
+          </span>
+        )}
+      </div>
     </div>
   );
 }

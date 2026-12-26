@@ -1,5 +1,6 @@
 import Link from "next/link";
-import Image from "next/image";
+import ProductPreview from "./ProductPreview";
+import { projectPreviews } from "../../data/project-previews";
 import SupplyChainScenarios from "./SupplyChainScenarios";
 
 const repository =
@@ -190,31 +191,10 @@ export default function SupplyChainCaseStudy() {
               input interface and optimization results.
             </p>
 
-            <figure className="my-6">
-              <Image
-                src="/images/projects/circular-supply-chain/dashboard-overview.png"
-                alt="Circular supply chain live recovery workspace"
-                width={1600}
-                height={1200}
-                className="w-full h-auto rounded-xl border border-slate-200"
-              />
-              <figcaption className="mt-3 text-sm text-slate-500">
-                Business data selection and recovery workspace.
-              </figcaption>
-            </figure>
-
-            <figure className="my-6">
-              <Image
-                src="/images/projects/circular-supply-chain/business-results.png"
-                alt="Validated recovery optimization and management results"
-                width={1600}
-                height={1200}
-                className="w-full h-auto rounded-xl border border-slate-200"
-              />
-              <figcaption className="mt-3 text-sm text-slate-500">
-                Optimization results and financial decision support.
-              </figcaption>
-            </figure>
+            <ProductPreview
+              screens={projectPreviews["circular-supply-chain"]}
+              title="Circular Supply Chain Intelligence"
+            />
           </section>
 
           <section className="study-section">
