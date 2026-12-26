@@ -4,6 +4,7 @@ import Footer from "../components/layout/Footer";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://abhishek-portfolio-sepia.vercel.app"),
   title: {
     default:
       "Abhishek Kumar | Operations Research, Machine Learning & Applied AI",
@@ -28,11 +29,19 @@ export const metadata: Metadata = {
   authors: [{ name: "Abhishek Kumar" }],
 
   openGraph: {
-    title: "Abhishek Kumar | Professional Portfolio",
+    title: "Abhishek Kumar | AI & Decision Intelligence",
     description:
-      "Engineering intelligent solutions through mathematics, data and artificial intelligence.",
+      "Building intelligent systems through machine learning, mathematical optimization and applied AI.",
     type: "website",
+    siteName: "Abhishek Kumar",
     locale: "en_IN",
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Abhishek Kumar | AI & Decision Intelligence",
+    description:
+      "From complex data to better decisions.",
   },
 };
 

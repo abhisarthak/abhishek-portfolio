@@ -42,7 +42,17 @@ export async function generateMetadata({
   return {
     title: project.title,
     description: project.description,
+    alternates: {
+      canonical: `/projects/${slug}`,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: project.title,
+      description: project.description,
+    },
     openGraph: {
+      url: `/projects/${slug}`,
+      siteName: "Abhishek Kumar",
       title: project.title,
       description: project.description,
       type: "article",

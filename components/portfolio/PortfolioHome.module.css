@@ -1388,3 +1388,50 @@
     padding: 12px;
   }
 }
+
+/* Final document and PDF presentation */
+
+@media print {
+  .page {
+    width: 100%;
+  }
+
+  .section {
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+
+  .sectionHeader,
+  .sectionIntro,
+  .section > h2 {
+    break-after: avoid;
+  }
+
+  .showcaseCard {
+    break-inside: avoid;
+    padding: 14px;
+    box-shadow: none;
+  }
+
+  .capabilityGrid {
+    display: block;
+    margin-top: 12px;
+  }
+
+  .capabilityCard {
+    break-inside: avoid;
+    padding: 14px;
+    margin-bottom: 10px;
+    box-shadow: none;
+  }
+
+  .deliveryPanel {
+    padding: 16px;
+    break-inside: avoid;
+  }
+
+  .experienceStoryCard {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}

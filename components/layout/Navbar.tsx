@@ -1,31 +1,34 @@
 import Link from "next/link";
-import styles from "./Navbar.module.css";
+
+const links = [
+  { label: "Work", href: "/#projects" },
+  { label: "Capabilities", href: "/#expertise" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Résumés", href: "/#resumes" },
+  { label: "Contact", href: "/#contact" },
+];
 
 export default function Navbar() {
-  const links = [
-    { label: "Experience", href: "/#experience" },
-    { label: "Work", href: "/#projects" },
-    { label: "Résumés", href: "/#resumes" },
-    { label: "Contact", href: "/#contact" },
-  ];
-
   return (
-    <header className={styles.header}>
+    <header className="site-header portfolio-header">
       <nav
-        className={styles.navigation}
+        className="portfolio-navigation"
         aria-label="Main navigation"
       >
         <Link
           href="/"
-          className={styles.brand}
-          aria-label="Abhishek Kumar — Home"
+          className="portfolio-brand"
+          aria-label="Abhishek Kumar - Homepage"
         >
           AK<span>.</span>
         </Link>
 
-        <div className={styles.links}>
+        <div className="portfolio-nav-links">
           {links.map((link) => (
-            <Link key={link.href} href={link.href}>
+            <Link
+              key={link.href}
+              href={link.href}
+            >
               {link.label}
             </Link>
           ))}

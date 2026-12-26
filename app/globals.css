@@ -1647,3 +1647,86 @@ html {
     transform: none;
   }
 }
+
+/* Final portfolio navigation */
+
+.portfolio-navigation {
+  width: min(880px, calc(100% - 48px));
+  margin: 0 auto;
+  min-height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.portfolio-brand {
+  flex-shrink: 0;
+  color: #172033;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -1.8px;
+  text-decoration: none;
+}
+
+.portfolio-brand span {
+  color: #0F766E;
+}
+
+.portfolio-nav-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 24px;
+}
+
+.portfolio-nav-links a {
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.portfolio-nav-links a:hover {
+  color: #0F766E;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #0F766E;
+  outline-offset: 4px;
+}
+
+@media (max-width: 700px) {
+  .portfolio-navigation {
+    width: calc(100% - 32px);
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    padding: 14px 0;
+    gap: 12px;
+  }
+
+  .portfolio-nav-links {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 10px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .portfolio-nav-links a {
+    transition: none;
+  }
+}
+
+@media print {
+  .portfolio-header {
+    display: none !important;
+  }
+}
