@@ -122,6 +122,57 @@ function ProjectThumbnail({
   );
 }
 
+const capabilityProof: Record<
+  string,
+  {
+    description: string;
+    href: string;
+    label: string;
+  }
+> = {
+  "Data Science & Machine Learning": {
+    description:
+      "Predict costs, evaluate equipment conditions and identify operational risks using validated statistical and machine learning models.",
+    href: "/projects/shipment-cost-prediction",
+    label: "Explore logistics intelligence",
+  },
+  "Operations Research & Optimization": {
+    description:
+      "Translate business objectives and resource constraints into mathematically grounded decisions through optimization and simulation.",
+    href: "/projects/circular-supply-chain",
+    label: "Explore recovery optimization",
+  },
+  "Applied Artificial Intelligence": {
+    description:
+      "Build practical AI pipelines that transform complex documents and unstructured information into reviewable business outputs.",
+    href: "/projects/door-schedule-ai",
+    label: "Explore document intelligence",
+  },
+};
+
+const deliveryApproach = [
+  {
+    title: "Understand",
+    description:
+      "Identify the business problem, decision requirements, available data and operational constraints.",
+  },
+  {
+    title: "Build & validate",
+    description:
+      "Develop models, evaluate benchmarks, examine limitations and establish reproducible evidence.",
+  },
+  {
+    title: "Intelligent decisions",
+    description:
+      "Translate analytical insights into actionable recommendations using optimization, simulation or structured review.",
+  },
+  {
+    title: "Deliver",
+    description:
+      "Make results accessible through interactive applications, reports and technical documentation.",
+  },
+];
+
 export default function PortfolioHome() {
   const hasPortrait = existsSync(
     join(process.cwd(), "public", portrait)
@@ -347,6 +398,78 @@ export default function PortfolioHome() {
       </section>
 
       <section
+        id="expertise"
+        className={styles.section}
+        aria-labelledby="expertise-title"
+      >
+        <h2 id="expertise-title">Professional capabilities</h2>
+
+        <p className={styles.sectionIntro}>
+          Combining analytical intelligence, mathematical
+          decision-making and application engineering to solve
+          practical business and industrial problems.
+        </p>
+
+        <div className={styles.capabilityGrid}>
+          {expertise.map((item) => {
+            const proof = capabilityProof[item.title];
+
+            return (
+              <article
+                className={styles.capabilityCard}
+                key={item.title}
+              >
+                <h3>{item.title}</h3>
+
+                <p>
+                  {proof?.description ?? item.description}
+                </p>
+
+                <div className={styles.tags}>
+                  {item.skills.map((skill) => (
+                    <span key={skill}>{skill}</span>
+                  ))}
+                </div>
+
+                {proof && (
+                  <Link
+                    href={proof.href}
+                    className={styles.capabilityLink}
+                  >
+                    {proof.label}
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                  </Link>
+                )}
+              </article>
+            );
+          })}
+        </div>
+
+        <div className={styles.deliveryPanel}>
+          <div className={styles.deliveryHeader}>
+            <h3>From business problems to working applications</h3>
+
+            <p>
+              My approach connects research and engineering
+              with practical decision-support systems.
+            </p>
+          </div>
+
+          <div className={styles.deliveryGrid}>
+            {deliveryApproach.map((step) => (
+              <article
+                className={styles.deliveryStep}
+                key={step.title}
+              >
+                <h4>{step.title}</h4>
+                <p>{step.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section
         id="experience"
         className={styles.section}
         aria-labelledby="experience-title"
@@ -403,28 +526,7 @@ export default function PortfolioHome() {
         <Resumes />
       </div>
 
-      <section
-        id="expertise"
-        className={styles.section}
-        aria-labelledby="expertise-title"
-      >
-        <h2 id="expertise-title">Technical expertise</h2>
 
-        <div className={styles.expertiseList}>
-          {expertise.map((item) => (
-            <article key={item.title}>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-
-              <div className={styles.tags}>
-                {item.skills.map((skill) => (
-                  <span key={skill}>{skill}</span>
-                ))}
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
 
       <div className={styles.embeddedSection}>
         <Certifications />
