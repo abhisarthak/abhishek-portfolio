@@ -1221,3 +1221,170 @@
     box-shadow: none;
   }
 }
+
+/* Research and industry experience */
+
+.experienceStoryList {
+  display: grid;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.experienceStoryCard {
+  padding: 28px;
+  background: #FFFFFF;
+  border: 1px solid #DDE5E7;
+  border-radius: 14px;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.experienceStoryCard:hover {
+  border-color: #94C5BF;
+  box-shadow: 0 8px 24px rgba(15, 118, 110, 0.05);
+}
+
+.experienceStoryHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 18px;
+}
+
+.experienceStoryHeader h3 {
+  margin: 0;
+  color: #172033;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.4;
+}
+
+.experienceStoryRole {
+  margin: 6px 0 0;
+  color: #0F766E;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.experienceStoryDate {
+  color: #64748B;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.experienceStorySummary {
+  margin: 0 0 20px;
+  color: #475569;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.experienceStoryMetrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 24px 0;
+}
+
+.experienceStoryMetric {
+  padding: 18px;
+  background: #F5FAF9;
+  border: 1px solid #DDE7E6;
+  border-radius: 10px;
+}
+
+.experienceStoryMetric strong {
+  display: block;
+  margin-bottom: 6px;
+  color: #0F766E;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.experienceStoryMetric span {
+  display: block;
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.experienceStoryContributions {
+  padding-top: 20px;
+  border-top: 1px solid #E2E8F0;
+}
+
+.experienceStoryContributions h4 {
+  margin: 0 0 12px;
+  color: #172033;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.experienceStoryContributions ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 20px;
+}
+
+.experienceStoryContributions li {
+  display: list-item;
+  list-style-type: disc;
+  padding-left: 4px;
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.experienceStoryContributions li::marker {
+  color: #0F766E;
+}
+
+@media (max-width: 600px) {
+  .experienceStoryCard {
+    padding: 20px;
+  }
+
+  .experienceStoryHeader {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .experienceStoryHeader h3 {
+    font-size: 21px;
+  }
+
+  .experienceStoryDate {
+    white-space: normal;
+  }
+
+  .experienceStoryMetrics {
+    grid-template-columns: 1fr;
+  }
+
+  .experienceStoryMetric strong {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experienceStoryCard {
+    transition: none;
+  }
+}
+
+@media print {
+  .experienceStoryCard {
+    box-shadow: none;
+    break-inside: avoid;
+    padding: 18px;
+  }
+
+  .experienceStoryMetric {
+    padding: 12px;
+  }
+}

@@ -474,32 +474,48 @@ export default function PortfolioHome() {
         className={styles.section}
         aria-labelledby="experience-title"
       >
-        <h2 id="experience-title">Experience</h2>
+        <h2 id="experience-title">
+          Research &amp; industry experience
+        </h2>
 
-        <div className={styles.experienceList}>
+        <p className={styles.sectionIntro}>
+          My background in mechanical engineering and
+          manufacturing quality informs how I approach
+          industrial reliability, mathematical optimization
+          and intelligent decision-support systems.
+        </p>
+
+        <div className={styles.experienceStoryList}>
           {experience.map((item) => (
             <article
               key={item.id}
-              className={styles.experienceItem}
+              className={styles.experienceStoryCard}
             >
-              <div className={styles.experienceHeader}>
+              <div className={styles.experienceStoryHeader}>
                 <div>
                   <h3>{item.organization}</h3>
-                  <p className={styles.jobRole}>
+
+                  <p className={styles.experienceStoryRole}>
                     {item.role}
                   </p>
                 </div>
-                <span className={styles.date}>
+
+                <span className={styles.experienceStoryDate}>
                   {item.duration}
                 </span>
               </div>
 
-              <p>{item.summary}</p>
+              <p className={styles.experienceStorySummary}>
+                {item.summary}
+              </p>
 
               {item.metrics.length > 0 && (
-                <div className={styles.metrics}>
+                <div className={styles.experienceStoryMetrics}>
                   {item.metrics.map((metric) => (
-                    <div key={metric.label}>
+                    <div
+                      key={metric.label}
+                      className={styles.experienceStoryMetric}
+                    >
                       <strong>{metric.value}</strong>
                       <span>{metric.label}</span>
                     </div>
@@ -507,16 +523,19 @@ export default function PortfolioHome() {
                 </div>
               )}
 
-              <details className={styles.details}>
-                <summary>Responsibilities and contributions</summary>
-                <ul>
-                  {item.contributions.map((contribution) => (
-                    <li key={contribution}>
-                      {contribution}
-                    </li>
-                  ))}
-                </ul>
-              </details>
+              {item.contributions.length > 0 && (
+                <div className={styles.experienceStoryContributions}>
+                  <h4>Selected contributions</h4>
+
+                  <ul>
+                    {item.contributions.map((contribution) => (
+                      <li key={contribution}>
+                        {contribution}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </article>
           ))}
         </div>
