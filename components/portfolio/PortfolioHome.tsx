@@ -12,6 +12,10 @@ import { join } from "node:path";
 import { profile, expertise } from "../../data/profile";
 import { experience } from "../../data/experience";
 import { projects } from "../../data/projects";
+import {
+  projectPreviews,
+  type PreviewScreen,
+} from "../../data/project-previews";
 
 import Resumes from "../sections/Resumes";
 import Education from "../sections/Education";
@@ -28,7 +32,7 @@ const projectSummaries: Record<
     description:
       "Acoustic condition monitoring and economically optimized maintenance decisions.",
     evidence:
-      "174 evaluated maintenance candidates · ML, SHAP and optimization",
+      "174 evaluated recording-based maintenance candidates · ML, SHAP and optimization",
   },
   "circular-supply-chain": {
     description:
@@ -56,6 +60,20 @@ const projectSummaries: Record<
   },
 };
 
+const showcasePreviews: Record<string, readonly PreviewScreen[]> =
+  projectPreviews;
+
+const liveDemos: Record<string, string> = {
+  "door-schedule-ai":
+    "https://door-schedule-ai.streamlit.app/",
+  "circular-supply-chain":
+    "https://circular-supply-chain-intelligence.streamlit.app/",
+  "shipment-cost-prediction":
+    "https://logistics-cost-intelligence.streamlit.app/",
+  "strait-of-hormuz":
+    "https://strait-of-hormuz-dashboard-srsgjc8tsgemy2tjaxnaag.streamlit.app/",
+};
+
 function ProjectThumbnail({
   id,
   title,
@@ -63,30 +81,39 @@ function ProjectThumbnail({
   id: string;
   title: string;
 }) {
-  const assetFolders: Record<string, string> = {
-    "predictive-maintenance": "industrial-maintenance",
-  };
+  const screens = showcasePreviews[id] ?? [];
 
-  const folder = assetFolders[id] ?? id;
-  const src = `/images/projects/${folder}/dashboard-overview.png`;
+  const preferred =
+    (id === "door-schedule-ai" || id === "strait-of-hormuz")
+      ? screens[0]
+      : screens[1] ?? screens[0];
 
-  const available = existsSync(
-    join(process.cwd(), "public", src)
+  const screen = [preferred, ...screens].find(
+    (item) =>
+      item && existsSync(
+        join(process.cwd(), "public", item.src)
+      )
   );
 
   return (
-    <div className={styles.thumbnail}>
-      <div className={styles.thumbnailCanvas}>
-        {available ? (
+    <div className={styles.showcaseFrame}>
+      <div className={styles.showcaseToolbar}>
+        <span>{screen?.label ?? "Application preview"}</span>
+        <ArrowUpRight size={14} aria-hidden="true" />
+      </div>
+
+      <div className={styles.showcaseViewport}>
+        {screen ? (
           <Image
-            src={src}
-            alt={`${title} application preview`}
-            fill
-            sizes="(max-width: 600px) 90vw, 220px"
-            className={styles.thumbnailImage}
+            src={screen.src}
+            alt={screen.alt}
+            width={screen.width}
+            height={screen.height}
+            sizes="(max-width: 700px) 90vw, 390px"
+            className={styles.showcaseImage}
           />
         ) : (
-          <span className={styles.thumbnailFallback}>
+          <span className={styles.showcasePlaceholder}>
             {title}
           </span>
         )}
@@ -219,6 +246,107 @@ export default function PortfolioHome() {
       </section>
 
       <section
+        id="projects"
+        className={`${styles.section} ${styles.showcaseSection}`}
+        aria-labelledby="projects-title"
+      >
+        <div className={styles.showcaseHeading}>
+          <h2 id="projects-title">Selected work</h2>
+          <span>{projects.length} engineering applications</span>
+        </div>
+
+        <p className={styles.showcaseIntro}>
+          From business problems to validated models,
+          intelligent decisions and working applications.
+        </p>
+
+        <div className={styles.showcaseGrid}>
+          {projects.map((project) => {
+            const summary = projectSummaries[project.id];
+            const demoUrl = liveDemos[project.id];
+
+            return (
+              <article
+                key={project.id}
+                className={styles.showcaseCard}
+              >
+                <Link
+                  href={`/projects/${project.id}`}
+                  className={styles.showcaseMedia}
+                  aria-label={`Explore ${project.title}`}
+                >
+                  <ProjectThumbnail
+                    id={project.id}
+                    title={project.title}
+                  />
+                </Link>
+
+                <div className={styles.showcaseContent}>
+                  <p className={styles.showcaseCategory}>
+                    {project.category}
+                  </p>
+
+                  <h3>{project.title}</h3>
+
+                  <p className={styles.showcaseDescription}>
+                    {project.description}
+                  </p>
+
+                  {summary?.evidence && (
+                    <div className={styles.showcaseEvidence}>
+                      {summary.evidence}
+                    </div>
+                  )}
+
+                  <div className={styles.tags}>
+                    {project.technologies.slice(0, 4).map(
+                      (technology) => (
+                        <span key={technology}>
+                          {technology}
+                        </span>
+                      )
+                    )}
+                  </div>
+
+                  <div className={styles.showcaseActions}>
+                    <Link
+                      href={`/projects/${project.id}`}
+                      className={styles.showcasePrimary}
+                    >
+                      View case study
+                      <ArrowUpRight size={14} />
+                    </Link>
+
+                    {demoUrl ? (
+                      <a
+                        href={demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.showcaseSecondary}
+                      >
+                        Launch application
+                        <ArrowUpRight size={14} />
+                      </a>
+                    ) : project.github ? (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.showcaseSecondary}
+                      >
+                        Source code
+                        <ArrowUpRight size={14} />
+                      </a>
+                    ) : null}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <section
         id="experience"
         className={styles.section}
         aria-labelledby="experience-title"
@@ -268,87 +396,6 @@ export default function PortfolioHome() {
               </details>
             </article>
           ))}
-        </div>
-      </section>
-
-      <section
-        id="projects"
-        className={styles.section}
-        aria-labelledby="projects-title"
-      >
-        <div className={styles.sectionHeader}>
-          <h2 id="projects-title">Selected work</h2>
-          <span>{projects.length} projects</span>
-        </div>
-
-        <p className={styles.sectionIntro}>
-          End-to-end applications connecting data,
-          intelligent models and business decisions.
-        </p>
-
-        <div className={styles.projectList}>
-          {projects.map((project) => {
-            const summary = projectSummaries[project.id];
-
-            return (
-              <article
-                key={project.id}
-                className={styles.project}
-              >
-                <Link
-                  href={`/projects/${project.id}`}
-                  className={styles.previewLink}
-                  aria-label={`View ${project.title} case study`}
-                >
-                  <ProjectThumbnail
-                    id={project.id}
-                    title={project.title}
-                  />
-                </Link>
-
-                <div className={styles.projectContent}>
-                  <p className={styles.category}>
-                    {project.category}
-                  </p>
-
-                  <h3>
-                    <Link href={`/projects/${project.id}`}>
-                      {project.title}
-                    </Link>
-                  </h3>
-
-                  <p>
-                    {summary?.description ??
-                      project.description}
-                  </p>
-
-                  {summary?.evidence && (
-                    <p className={styles.evidence}>
-                      {summary.evidence}
-                    </p>
-                  )}
-
-                  <div className={styles.tags}>
-                    {project.technologies.slice(0, 4).map(
-                      (technology) => (
-                        <span key={technology}>
-                          {technology}
-                        </span>
-                      )
-                    )}
-                  </div>
-
-                  <Link
-                    href={`/projects/${project.id}`}
-                    className={styles.caseLink}
-                  >
-                    Case study &amp; live application
-                    <ArrowUpRight size={14} />
-                  </Link>
-                </div>
-              </article>
-            );
-          })}
         </div>
       </section>
 
