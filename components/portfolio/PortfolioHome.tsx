@@ -9,7 +9,7 @@ import {
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
-import { profile, credentials, expertise } from "../../data/profile";
+import { profile, expertise } from "../../data/profile";
 import { experience } from "../../data/experience";
 import { projects } from "../../data/projects";
 
@@ -104,91 +104,117 @@ export default function PortfolioHome() {
     <main className={styles.page}>
       <section
         id="home"
-        className={styles.hero}
+        className={styles.brandHero}
         aria-labelledby="portfolio-name"
       >
-        <div id="about" className={styles.identity}>
-          <div className={styles.avatar}>
-            {hasPortrait ? (
-              <Image
-                src={portrait}
-                alt="Abhishek Kumar"
-                fill
-                sizes="88px"
-                priority
-                className={styles.avatarImage}
-              />
-            ) : (
-              <span>{profile.initials}</span>
-            )}
+        <div className={styles.brandLayout}>
+          <div className={styles.brandContent}>
+            <div id="about" className={styles.brandIdentity}>
+              <p className={styles.brandName}>
+                {profile.name}
+              </p>
+
+              <p className={styles.brandInstitution}>
+                M.Tech · IIT Kharagpur · Class of 2027
+              </p>
+            </div>
+
+            <p className={styles.brandPositioning}>
+              AI &amp; Decision Intelligence
+            </p>
+
+            <h1 id="portfolio-name" className={styles.brandHeadline}>
+              From complex data to{" "}
+              <span>better decisions.</span>
+            </h1>
+
+            <p className={styles.brandDescription}>
+              I build end-to-end intelligent systems that combine
+              machine learning, mathematical optimization and
+              applied AI to solve complex industrial and business
+              problems.
+            </p>
+
+            <div className={styles.brandAvailability}>
+              <span aria-hidden="true" />
+              Open to full-time opportunities
+            </div>
+
+            <div className={styles.brandActions}>
+              <a
+                href="#projects"
+                className={styles.brandPrimary}
+              >
+                Explore my work
+                <ArrowUpRight size={17} />
+              </a>
+
+              <a
+                href="#resumes"
+                className={styles.brandSecondary}
+              >
+                <FileText size={17} />
+                View résumés
+              </a>
+            </div>
+
+            <div className={styles.brandSocials}>
+              <a href={`mailto:${profile.email}`}>
+                <Mail size={15} />
+                Email
+              </a>
+
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub <ArrowUpRight size={13} />
+              </a>
+
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn <ArrowUpRight size={13} />
+              </a>
+            </div>
+          </div>
+
+          <div className={styles.brandPortraitColumn}>
+            <div className={styles.brandPortrait}>
+              {hasPortrait ? (
+                <Image
+                  src={portrait}
+                  alt="Abhishek Kumar"
+                  fill
+                  sizes="(max-width: 600px) 110px, 200px"
+                  priority
+                  className={styles.brandPortraitImage}
+                />
+              ) : (
+                <span>{profile.initials}</span>
+              )}
+            </div>
+          </div>
+        </div>
+
+        <div className={styles.brandProof}>
+          <div>
+            <strong>{projects.length}</strong>
+            <span>End-to-end projects</span>
           </div>
 
           <div>
-            <h1 id="portfolio-name">{profile.name}</h1>
-            <p className={styles.role}>
-              AI &amp; Decision Intelligence
-            </p>
-            <p className={styles.institution}>
-              M.Tech · IIT Kharagpur · Class of 2027
-            </p>
+            <strong>IIT Kharagpur</strong>
+            <span>M.Tech · Operations Research &amp; Data Analytics</span>
           </div>
-        </div>
 
-        <p className={styles.introduction}>
-          I build intelligent decision systems that combine
-          machine learning, mathematical optimization and
-          applied AI to solve industrial and business problems.
-        </p>
-
-        <p className={styles.secondaryIntro}>
-          My work connects predictive analytics with practical
-          decisions across maintenance, supply chains,
-          logistics, document intelligence and maritime risk.
-        </p>
-
-        <div className={styles.availability}>
-          <span aria-hidden="true" />
-          Open to full-time opportunities
-        </div>
-
-        <div className={styles.actions}>
-          <a
-            href={`mailto:${profile.email}`}
-            className={styles.primaryAction}
-          >
-            <Mail size={15} />
-            Email
-          </a>
-
-          <a href="#resumes">
-            <FileText size={15} />
-            Résumés
-          </a>
-
-          <a
-            href={profile.github}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub <ArrowUpRight size={14} />
-          </a>
-
-          <a
-            href={profile.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            LinkedIn <ArrowUpRight size={14} />
-          </a>
-        </div>
-
-        <div className={styles.credentials}>
-          {credentials.map((item) => (
-            <div key={item.label}>
-              <strong>{item.value}</strong>
-              <span>{item.label}</span>
-            </div>
-          ))}
+          <div>
+            <strong>DRDO – IIT KGP</strong>
+            <span>Industrial research experience</span>
+          </div>
         </div>
       </section>
 
